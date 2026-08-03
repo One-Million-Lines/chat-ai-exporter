@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SaveAIChat — Settings & Help</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        max-width: 720px; margin: 0 auto; padding: 40px 24px; line-height: 1.6;
+        color: #1f2328; background: #fff;
+      }
+      @media (prefers-color-scheme: dark) { body { color: #e6edf3; background: #0d1117; } a { color: #58a6ff; } code { background: #161b22; } }
+      h1 { display: flex; align-items: center; gap: 10px; }
+      h2 { margin-top: 2rem; border-bottom: 1px solid #d0d7de; padding-bottom: .3rem; }
+      code { background: #f6f8fa; padding: .1em .4em; border-radius: 4px; font-size: .9em; }
+      .kbd { border: 1px solid #ccc; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; font-family: monospace; }
+      ul { padding-left: 1.2rem; }
+      .muted { color: #656d76; }
+      .pill { display:inline-block; background:#f6f8fa; border:1px solid #d0d7de; border-radius:999px; padding:2px 10px; margin:2px; font-size:.85em; }
+      a { color: #0969da; }
+    </style>
+  </head>
+  <body>
+    <h1>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10a37f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><polyline points="8 11 11 14 16 9"/></svg>
+      SaveAIChat
+    </h1>
+    <p>Export your AI conversations to clean local files — private, complete and beautifully formatted. Everything runs in your browser. No account, no server, nothing uploaded.</p>
+
+    <h2>How to use</h2>
+    <ul>
+      <li>Open a conversation on a supported AI site.</li>
+      <li>Click the <strong>Export</strong> button in the page corner, click the toolbar icon, or press <span class="kbd">Alt/Option</span> + <span class="kbd">Shift</span> + <span class="kbd">E</span>.</li>
+      <li>Pick what to export, choose a format, preview, then <strong>Export locally</strong>.</li>
+    </ul>
+
+    <h2>Supported providers</h2>
+    <p>
+      <span class="pill">ChatGPT</span>
+      <span class="pill">Claude</span>
+      <span class="pill">Gemini</span>
+      <span class="pill">Perplexity*</span>
+      <span class="pill">Microsoft Copilot*</span>
+      <span class="pill">Grok*</span>
+      <span class="pill">DeepSeek*</span>
+    </p>
+    <p class="muted">* best-effort adapters, marked “degraded” in the panel while their layouts are being hardened.</p>
+
+    <h2>Formats</h2>
+    <p>PDF · DOCX · Markdown · HTML · TXT · JSON · CSV · PNG · ZIP — all generated locally.</p>
+
+    <h2>Privacy</h2>
+    <ul>
+      <li>Conversation extraction and every file renderer run on-device.</li>
+      <li>No chat text, prompt, response, image, URL or title is sent to any server.</li>
+      <li>Only your settings and presets are stored, using local browser storage.</li>
+      <li>Permissions are limited to the AI sites you use plus local downloads.</li>
+    </ul>
+
+    <h2>Open source</h2>
+    <p>SaveAIChat is open source and part of <a href="https://onemillionlines.com" target="_blank" rel="noopener">onemillionlines.com</a>. Contributions and adapter fixes are welcome.</p>
+  </body>
+</html>

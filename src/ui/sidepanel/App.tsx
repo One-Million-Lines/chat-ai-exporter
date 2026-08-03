@@ -1,0 +1,517 @@
+import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
+import type { ProviderStatus } from '../../core/messaging';
+import {
+  DEFAULT_OPTIONS,
+  type ExportFormat,
+  type ExportOptions,
+  type SelectionMode,
+  type ThemeName,
+} from '../../core/options';
+import type { ConversationExport } from '../../core/schema';
+import {
+  buildPreview,
+  FORMATS,
+  prepareForExport,
+  runExport,
+} from '../../exporters';
+import { blockToPlain } from '../../exporters/types';
+import { loadOptions, loadPresets, savePresets, saveOptions, type Preset } from '../../core/storage';
+import { download, sha256Hex } from '../download';
+import { ensureComplete, extract, getStatus } from '../tab-client';
+
+interface Receipt {
+  filename: string;
+  size: number;
+  sha256: string;
+  included: number;
+  assets: number;
+  warnings: number;
+}
+
+type Busy = null | 'detecting' | 'scanning' | 'extracting' | 'previewing' | 'exporting';
+
+export function App() {
+  const [status, setStatus] = useState<ProviderStatus | null>(null);
+  const [tabId, setTabId] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [data, setData] = useState<ConversationExport | null>(null);
+  const [options, setOptions] = useState<ExportOptions>(DEFAULT_OPTIONS);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [busy, setBusy] = useState<Busy>('detecting');
+  const [completeNote, setCompleteNote] = useState<string | null>(null);
+  const [previewHtml, setPreviewHtml] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<Receipt | null>(null);
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [presets, setPresets] = useState<Preset[]>([]);
+
+  const productShort = typeof __PRODUCT_SHORT__ !== 'undefined' ? __PRODUCT_SHORT__ : 'SaveAIChat';
+  const version = typeof __VERSION__ !== 'undefined' ? __VERSION__ : '0.1.0';
+
+  const set = useCallback(<K extends keyof ExportOptions>(key: K, value: ExportOptions[K]) => {
+    setOptions((o) => {
+      const next = { ...o, [key]: value };
+      void saveOptions(next);
+      return next;
+    });
+    setReceipt(null);
+  }, []);
+
+  const setRedact = useCallback((key: keyof ExportOptions['redaction'], value: boolean) => {
+    setOptions((o) => {
+      const next = { ...o, redaction: { ...o.redaction, [key]: value } };
+      void saveOptions(next);
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    void (async () => {
+      const [opts, ps] = await Promise.all([loadOptions(), loadPresets()]);
+      setOptions(opts);
+      setPresets(ps);
+      await refresh(opts);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const refresh = useCallback(async (opts?: ExportOptions) => {
+    setBusy('detecting');
+    setError(null);
+    setReceipt(null);
+    const { status: st, tabId: id, error: err } = await getStatus();
+    setStatus(st);
+    setTabId(id);
+    if (err) setError(err);
+    if (st?.detected && id != null) {
+      await doExtract(id, opts ?? options);
+    } else {
+      setData(null);
+      setBusy(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [options]);
+
+  const doExtract = useCallback(async (id: number, opts: ExportOptions) => {
+    setBusy('extracting');
+    try {
+      const d = await extract(id, opts.includeReasoning, opts.includeToolOutput);
+      setData(d);
+      setSelected(new Set(d.messages.map((m) => m.id)));
+      if (d.warnings.some((w) => w.level === 'error')) {
+        setError(d.warnings.find((w) => w.level === 'error')!.message);
+      }
+    } catch (e: any) {
+      setError(e?.message ?? 'Extraction failed.');
+      setData(null);
+    } finally {
+      setBusy(null);
+    }
+  }, []);
+
+  const onLoadFull = useCallback(async () => {
+    if (tabId == null) return;
+    setBusy('scanning');
+    setCompleteNote(null);
+    try {
+      const res = await ensureComplete(tabId);
+      setCompleteNote(
+        res.complete
+          ? `Full conversation loaded — ${res.loadedMessages} messages detected.`
+          : res.note ?? 'Could not confirm completeness.',
+      );
+      await doExtract(tabId, options);
+    } catch (e: any) {
+      setError(e?.message ?? 'Scan failed.');
+      setBusy(null);
+    }
+  }, [tabId, options, doExtract]);
+
+  const effectiveOptions = useMemo<ExportOptions>(
+    () => ({ ...options, selectedIds: [...selected] }),
+    [options, selected],
+  );
+
+  const selectedCount = useMemo(() => {
+    if (!data) return 0;
+    return prepareForExport(data, effectiveOptions).messages.length;
+  }, [data, effectiveOptions]);
+
+  const onPreview = useCallback(async () => {
+    if (!data) return;
+    setBusy('previewing');
+    try {
+      setPreviewHtml(buildPreview(data, effectiveOptions));
+    } finally {
+      setBusy(null);
+    }
+  }, [data, effectiveOptions]);
+
+  const onExport = useCallback(async () => {
+    if (!data) return;
+    setBusy('exporting');
+    setError(null);
+    try {
+      const result = await runExport(data, effectiveOptions);
+      const hash = await sha256Hex(result.blob);
+      await download(result);
+      const prepared = prepareForExport(data, effectiveOptions);
+      setReceipt({
+        filename: result.filename,
+        size: result.size,
+        sha256: hash,
+        included: prepared.messages.length,
+        assets: prepared.assets.filter((a) => a.dataUrl).length,
+        warnings: prepared.warnings.length,
+      });
+    } catch (e: any) {
+      setError(e?.message ?? 'Export failed.');
+    } finally {
+      setBusy(null);
+    }
+  }, [data, effectiveOptions]);
+
+  const onSavePreset = useCallback(async () => {
+    const name = prompt('Preset name?');
+    if (!name) return;
+    const next = [...presets.filter((p) => p.name !== name), { name, options }];
+    setPresets(next);
+    await savePresets(next);
+  }, [presets, options]);
+
+  const applyPreset = useCallback((p: Preset) => {
+    setOptions(p.options);
+    void saveOptions(p.options);
+  }, []);
+
+  /* ------------------------------ render ------------------------------ */
+
+  const compat = status?.compatibility;
+
+  return (
+    <div class="app">
+      <header class="hdr">
+        <div class="brand">
+          <Logo />
+          <div>
+            <div class="brand-name">{productShort}</div>
+            <div class="brand-sub">AI Chat Exporter</div>
+          </div>
+        </div>
+        <button class="icon-btn" title="Re-scan this page" onClick={() => refresh()} disabled={!!busy}>
+          ⟳
+        </button>
+      </header>
+
+      {status && (
+        <div class={`chip chip-${compat}`}>
+          <span class="dot" />
+          {status.detected ? (
+            <span>
+              {status.providerLabel} · {compat}
+            </span>
+          ) : (
+            <span>No supported AI chat detected</span>
+          )}
+        </div>
+      )}
+
+      {busy === 'detecting' && <div class="hint">Detecting conversation…</div>}
+
+      {error && <div class="alert">{error}</div>}
+
+      {!status?.detected && busy !== 'detecting' && (
+        <div class="empty">
+          <p>Open a conversation on ChatGPT, Claude or Gemini, then reopen this panel.</p>
+          <p class="muted">
+            If you just installed the extension, reload the chat tab once so the exporter can attach.
+          </p>
+        </div>
+      )}
+
+      {status?.detected && (
+        <>
+          <section class="card">
+            <div class="row between">
+              <div>
+                <div class="title-txt">{status.title || 'Conversation'}</div>
+                <div class="muted small">
+                  {data ? `${data.messages.length} messages detected` : 'Reading conversation…'}
+                </div>
+              </div>
+              <button class="ghost" onClick={onLoadFull} disabled={busy === 'scanning'}>
+                {busy === 'scanning' ? 'Loading…' : 'Load full chat'}
+              </button>
+            </div>
+            {completeNote && <div class="note">{completeNote}</div>}
+          </section>
+
+          <section class="card">
+            <label class="lbl">What to export</label>
+            <Segmented
+              value={options.selectionMode}
+              onChange={(v) => set('selectionMode', v as SelectionMode)}
+              options={[
+                ['all', 'Everything'],
+                ['assistant-only', 'AI only'],
+                ['user-only', 'You only'],
+                ['selected', 'Pick…'],
+              ]}
+            />
+            {options.selectionMode === 'selected' && data && (
+              <MessagePicker
+                data={data}
+                selected={selected}
+                onToggle={(id) =>
+                  setSelected((s) => {
+                    const n = new Set(s);
+                    n.has(id) ? n.delete(id) : n.add(id);
+                    return n;
+                  })
+                }
+                onAll={() => setSelected(new Set(data.messages.map((m) => m.id)))}
+                onNone={() => setSelected(new Set())}
+                onInvert={() =>
+                  setSelected((s) => new Set(data.messages.filter((m) => !s.has(m.id)).map((m) => m.id)))
+                }
+              />
+            )}
+            <div class="muted small">{selectedCount} messages will be exported</div>
+          </section>
+
+          <section class="card">
+            <label class="lbl">Format</label>
+            <div class="formats">
+              {FORMATS.map((f) => (
+                <button
+                  key={f.id}
+                  class={`fmt ${options.format === f.id ? 'active' : ''}`}
+                  title={f.description}
+                  onClick={() => set('format', f.id as ExportFormat)}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section class="card">
+            <button class="link" onClick={() => setShowAdvanced((v) => !v)}>
+              {showAdvanced ? '▾' : '▸'} Options & appearance
+            </button>
+            {showAdvanced && (
+              <div class="adv">
+                <Field label="Theme">
+                  <select value={options.theme} onChange={(e) => set('theme', (e.target as HTMLSelectElement).value as ThemeName)}>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                    <option value="minimal">Minimal</option>
+                    <option value="business">Business</option>
+                  </select>
+                </Field>
+                <Field label="Page size">
+                  <select value={options.pageSize} onChange={(e) => set('pageSize', (e.target as HTMLSelectElement).value as any)}>
+                    <option>A4</option>
+                    <option>Letter</option>
+                    <option>Legal</option>
+                  </select>
+                </Field>
+                <Field label="Orientation">
+                  <select value={options.orientation} onChange={(e) => set('orientation', (e.target as HTMLSelectElement).value as any)}>
+                    <option value="portrait">Portrait</option>
+                    <option value="landscape">Landscape</option>
+                  </select>
+                </Field>
+                <Field label="Font scale">
+                  <input
+                    type="range"
+                    min="0.8"
+                    max="1.4"
+                    step="0.05"
+                    value={String(options.fontScale)}
+                    onInput={(e) => set('fontScale', Number((e.target as HTMLInputElement).value))}
+                  />
+                </Field>
+                <Field label="Filename">
+                  <input
+                    type="text"
+                    value={options.filenameTemplate}
+                    onInput={(e) => set('filenameTemplate', (e.target as HTMLInputElement).value)}
+                  />
+                </Field>
+
+                <div class="toggles">
+                  {(
+                    [
+                      ['includeRoles', 'Roles'],
+                      ['includeTimestamps', 'Timestamps'],
+                      ['includeModelLabels', 'Model labels'],
+                      ['includeImages', 'Images'],
+                      ['includeCitations', 'Citations'],
+                      ['includeReasoning', 'Reasoning'],
+                      ['includeToolOutput', 'Tool output'],
+                      ['includeTitlePage', 'Title page'],
+                      ['includeSourceUrl', 'Source URL'],
+                      ['tableOfContents', 'Table of contents'],
+                      ['pageBreakPerTurn', 'Page break/turn'],
+                    ] as [keyof ExportOptions, string][]
+                  ).map(([key, label]) => (
+                    <Toggle
+                      key={key as string}
+                      label={label}
+                      checked={Boolean(options[key])}
+                      onChange={(v) => set(key, v as any)}
+                    />
+                  ))}
+                </div>
+
+                <label class="lbl">Redact locally</label>
+                <div class="toggles">
+                  <Toggle label="Emails" checked={options.redaction.emails} onChange={(v) => setRedact('emails', v)} />
+                  <Toggle label="Phones" checked={options.redaction.phones} onChange={(v) => setRedact('phones', v)} />
+                  <Toggle label="Secrets/keys" checked={options.redaction.secrets} onChange={(v) => setRedact('secrets', v)} />
+                </div>
+
+                <div class="row gap">
+                  <button class="ghost sm" onClick={onSavePreset}>Save preset</button>
+                  {presets.map((p) => (
+                    <button key={p.name} class="ghost sm" onClick={() => applyPreset(p)}>{p.name}</button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+
+          <div class="actions">
+            <button class="ghost" onClick={onPreview} disabled={!data || !!busy}>
+              {busy === 'previewing' ? 'Rendering…' : 'Preview'}
+            </button>
+            <button class="primary" onClick={onExport} disabled={!data || selectedCount === 0 || !!busy}>
+              {busy === 'exporting' ? 'Exporting…' : `Export ${formatLabel(options.format)}`}
+            </button>
+          </div>
+
+          {receipt && (
+            <section class="card receipt">
+              <div class="ok">✓ Saved locally</div>
+              <div class="mono small">{receipt.filename}</div>
+              <div class="muted small">
+                {formatBytes(receipt.size)} · {receipt.included} messages · {receipt.assets} embedded assets
+                {receipt.warnings ? ` · ${receipt.warnings} warnings` : ''}
+              </div>
+              {receipt.sha256 && <div class="mono tiny muted">sha256 {receipt.sha256.slice(0, 24)}…</div>}
+            </section>
+          )}
+
+          {previewHtml && (
+            <section class="card">
+              <div class="row between">
+                <label class="lbl">Preview</label>
+                <button class="link" onClick={() => setPreviewHtml(null)}>close</button>
+              </div>
+              <iframe class="preview" sandbox="" srcdoc={previewHtml} title="Export preview" />
+            </section>
+          )}
+        </>
+      )}
+
+      <footer class="ftr">
+        <span class="muted tiny">100% local · no account · no server</span>
+        <a class="tiny" href="https://onemillionlines.com" target="_blank" rel="noopener noreferrer">
+          Made by One Million Lines
+        </a>
+        <span class="muted tiny">v{version}</span>
+      </footer>
+    </div>
+  );
+}
+
+/* ------------------------------ subcomponents ------------------------------ */
+
+function MessagePicker(props: {
+  data: ConversationExport;
+  selected: Set<string>;
+  onToggle: (id: string) => void;
+  onAll: () => void;
+  onNone: () => void;
+  onInvert: () => void;
+}) {
+  return (
+    <div class="picker">
+      <div class="row gap sm-row">
+        <button class="link" onClick={props.onAll}>All</button>
+        <button class="link" onClick={props.onNone}>None</button>
+        <button class="link" onClick={props.onInvert}>Invert</button>
+      </div>
+      <div class="msg-list">
+        {props.data.messages.map((m) => (
+          <label key={m.id} class={`msg-item ${m.role}`}>
+            <input type="checkbox" checked={props.selected.has(m.id)} onChange={() => props.onToggle(m.id)} />
+            <span class="msg-role">{m.authorLabel ?? m.role}</span>
+            <span class="msg-snip">{snippet(m)}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Segmented(props: {
+  value: string;
+  onChange: (v: string) => void;
+  options: [string, string][];
+}) {
+  return (
+    <div class="seg">
+      {props.options.map(([val, label]) => (
+        <button key={val} class={`seg-btn ${props.value === val ? 'active' : ''}`} onClick={() => props.onChange(val)}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Toggle(props: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label class="tgl">
+      <input type="checkbox" checked={props.checked} onChange={(e) => props.onChange((e.target as HTMLInputElement).checked)} />
+      <span>{props.label}</span>
+    </label>
+  );
+}
+
+function Field(props: { label: string; children: ComponentChildren }) {
+  return (
+    <label class="field">
+      <span class="field-lbl">{props.label}</span>
+      {props.children}
+    </label>
+  );
+}
+
+function Logo() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10a37f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <polyline points="8 11 11 14 16 9" />
+    </svg>
+  );
+}
+
+/* ------------------------------ helpers ------------------------------ */
+
+function snippet(m: ConversationExport['messages'][number]): string {
+  const text = m.blocks.map(blockToPlain).find((t) => t.trim()) ?? '';
+  return text.replace(/\s+/g, ' ').slice(0, 80);
+}
+
+function formatLabel(id: string): string {
+  return FORMATS.find((f) => f.id === id)?.label ?? id.toUpperCase();
+}
+
+function formatBytes(n: number): string {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1024 / 1024).toFixed(2)} MB`;
+}
