@@ -1,9 +1,9 @@
 import { build as viteBuild } from 'vite';
 import preact from '@preact/preset-vite';
 import * as esbuild from 'esbuild';
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { zipSync } from 'fflate';
 import { enabledAdaptersPlugin } from './vite-plugins.mjs';
 
@@ -200,7 +200,3 @@ main().catch((e) => {
   console.error('\n❌ Build failed:', e);
   process.exit(1);
 });
-
-// Silence unused import in some paths.
-void pathToFileURL;
-void rmSync;
