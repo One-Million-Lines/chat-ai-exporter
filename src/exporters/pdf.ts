@@ -14,7 +14,20 @@ type PdfContent = any;
 let fontsReady = false;
 function ensureFonts(): void {
   if (fontsReady) return;
-  const vfs = (pdfFonts as any).pdfMake?.vfs ?? (pdfFonts as any).vfs;
+  const mod = pdfFonts as any;
+  // pdfmake's vfs_fonts export shape has changed across versions:
+  //  - legacy: { pdfMake: { vfs } }
+  //  - 0.2.x:  { vfs }  OR the module *is* the vfs map (keys are *.ttf)
+  //  - ESM interop may nest everything under `default`.
+  const looksLikeVfs = (v: unknown): boolean =>
+    !!v && typeof v === 'object' && Object.keys(v as object).some((k) => k.endsWith('.ttf'));
+  const vfs =
+    mod?.pdfMake?.vfs ??
+    mod?.vfs ??
+    mod?.default?.pdfMake?.vfs ??
+    mod?.default?.vfs ??
+    (looksLikeVfs(mod?.default) ? mod.default : undefined) ??
+    (looksLikeVfs(mod) ? mod : undefined);
   if (vfs) (pdfMake as any).vfs = vfs;
   fontsReady = true;
 }
@@ -28,6 +41,37 @@ export async function exportPdf(
   o: ExportOptions,
 ): Promise<ExportResult> {
   ensureFonts();
+
+  // pdfmake only embeds PNG/JPEG. AI images can be SVG/WebP/corrupt, which would
+  // otherwise abort the whole document — so retry with images downgraded to
+  // placeholders (they still travel in the assets folder) if a render fails.
+  let blob: Blob;
+  try {
+    blob = await renderPdf(buildPdfDocDefinition(data, o));
+  } catch {
+    blob = await renderPdf(buildPdfDocDefinition(data, { ...o, includeImages: false }));
+  }
+  const base = baseNameFor(data, o.filenameTemplate);
+  return { blob, filename: `${base}.pdf`, mime: 'application/pdf', size: blob.size };
+}
+
+function renderPdf(docDefinition: unknown): Promise<Blob> {
+  return new Promise<Blob>((resolve, reject) => {
+    try {
+      (pdfMake as any).createPdf(docDefinition).getBlob((b: Blob) => resolve(b));
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+/**
+ * Builds the pdfmake document definition. Exported so the body content can be
+ * asserted in tests without spinning up a real PDF renderer — the `content`
+ * array must always be present and populated, otherwise pdfmake emits a blank
+ * page with only the footer.
+ */
+export function buildPdfDocDefinition(data: ConversationExport, o: ExportOptions) {
   const t = THEMES[o.theme];
   const title = titleFor(data, o);
   const content: PdfContent[] = [];
@@ -64,8 +108,9 @@ export async function exportPdf(
     });
   });
 
-  const docDefinition = {
+  return {
     info: { title, creator: 'SaveAIChat', producer: 'SaveAIChat' },
+    content,
     pageSize: PAGE_SIZES[o.pageSize],
     pageOrientation: o.orientation,
     pageMargins: [MARGINS[o.margins], MARGINS[o.margins], MARGINS[o.margins], MARGINS[o.margins] + 10] as [number, number, number, number],
@@ -84,16 +129,11 @@ export async function exportPdf(
     footer: (currentPage: number, pageCount: number) => ({
       columns: [
         { text: o.includeSourceUrl ? data.source.url : '', fontSize: 7, color: t.muted, margin: [MARGINS[o.margins], 0, 0, 0] },
+        { text: 'Exported using One Million Lines SaveAIChat', alignment: 'center', fontSize: 7, color: t.muted },
         { text: `${currentPage} / ${pageCount}`, alignment: 'right', fontSize: 7, color: t.muted, margin: [0, 0, MARGINS[o.margins], 0] },
       ],
     }),
   };
-
-  const blob = await new Promise<Blob>((resolve) => {
-    (pdfMake as any).createPdf(docDefinition).getBlob((b: Blob) => resolve(b));
-  });
-  const base = baseNameFor(data, o.filenameTemplate);
-  return { blob, filename: `${base}.pdf`, mime: 'application/pdf', size: blob.size };
 }
 
 function pushBlock(block: ContentBlock, o: ExportOptions, out: PdfContent[]): void {
@@ -126,14 +166,19 @@ function pushBlock(block: ContentBlock, o: ExportOptions, out: PdfContent[]): vo
       out.push({ text: block.tex, italics: true, margin: [0, 2, 0, 2] });
       break;
     case 'image':
-      if (o.includeImages && block.src.startsWith('data:')) {
+      if (o.includeImages && /^data:image\/(png|jpe?g);/i.test(block.src)) {
         out.push({ image: block.src, width: Math.min(460, block.width ?? 460), margin: [0, 4, 0, 4] });
       } else if (o.includeImages) {
+        // pdfmake can't embed SVG/WebP/remote images; keep a readable placeholder
+        // (the original travels in the assets folder for folder/zip exports).
         out.push({ text: `[image: ${block.alt ?? block.src}]`, italics: true, color: t.muted });
       }
       break;
     case 'file':
-      if (o.includeAttachments) out.push({ text: `📎 ${block.name}`, color: t.link });
+      if (o.includeAttachments) {
+        const ref = block.src ? ` — ${block.src}` : '';
+        out.push({ text: [{ text: `📎 ${block.name}`, color: t.link }, { text: ref, color: t.muted }], margin: [0, 2, 0, 2] });
+      }
       break;
     case 'citation':
       if (o.includeCitations) {

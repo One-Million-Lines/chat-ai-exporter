@@ -1,7 +1,8 @@
-import type { MessageRole, ProviderId } from '../core/schema';
-import { normalizeWhitespace } from '../core/sanitize';
+import type { ContentBlock, MessageRole, ProviderId } from '../core/schema';
+import { isSafeUrl, normalizeWhitespace } from '../core/sanitize';
+import { elementToBlocks } from '../core/html-to-blocks';
 import { BaseAdapter } from './base';
-import type { Compatibility, MessageLocation } from './types';
+import type { Compatibility, ExtractOptions, MessageLocation } from './types';
 
 /**
  * ChatGPT (chatgpt.com / chat.openai.com).
@@ -64,6 +65,44 @@ export class ChatGptAdapter extends BaseAdapter {
     const active = document.querySelector('nav a[aria-current="page"], nav li[data-active] a');
     if (active?.textContent) return normalizeWhitespace(active.textContent);
     return super.getConversationTitle();
+  }
+
+  /**
+   * ChatGPT renders user-uploaded images outside the text root element
+   * (.whitespace-pre-wrap). This override scans the full message element for
+   * <img> tags that weren't captured by the base content-root walk, and
+   * prepends them so they appear at the top of the user turn.
+   */
+  protected override extractBlocks(el: Element, role: MessageRole, o: ExtractOptions): ContentBlock[] {
+    const root = this.getContentRoot(el);
+    const blocks = elementToBlocks(root, { ignoreSelectors: this.ignoreSelectors() });
+
+    // Only needed when the content root is a sub-element (not the full message).
+    if (role === 'user' && root !== el) {
+      const capturedSrcs = new Set(
+        blocks.filter((b): b is Extract<ContentBlock, { type: 'image' }> => b.type === 'image')
+          .map((b) => b.src),
+      );
+      const extraImages: ContentBlock[] = [];
+      for (const img of Array.from(el.querySelectorAll('img[src]')) as HTMLImageElement[]) {
+        const src = img.getAttribute('src') || '';
+        if (!src || capturedSrcs.has(src) || !isSafeUrl(src)) continue;
+        // Skip tiny UI icons.
+        const w = img.naturalWidth || Number(img.getAttribute('width')) || 0;
+        const h = img.naturalHeight || Number(img.getAttribute('height')) || 0;
+        if ((w > 0 && w < 48) || (h > 0 && h < 48)) continue;
+        extraImages.push({
+          type: 'image',
+          src,
+          alt: img.getAttribute('alt') || undefined,
+          width: w || undefined,
+          height: h || undefined,
+        });
+        capturedSrcs.add(src);
+      }
+      if (extraImages.length) return [...extraImages, ...blocks];
+    }
+    return blocks;
   }
 }
 

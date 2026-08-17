@@ -62,6 +62,13 @@ export type WorkerResponse =
   | { type: 'DOWNLOAD_STARTED'; downloadId: number }
   | { type: 'ERROR'; message: string };
 
+/** Pushed from the service worker to the side panel when the active tab changes. */
+export interface TabNavigatedMessage {
+  type: 'TAB_NAVIGATED';
+  tabId: number;
+  url: string;
+}
+
 export function isContentResponse(x: unknown): x is ContentResponse {
   return !!x && typeof x === 'object' && 'type' in (x as object);
 }

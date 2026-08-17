@@ -7,6 +7,7 @@ import {
   type ChatMessage,
   type ContentBlock,
   type ConversationExport,
+  type FileBlock,
   type ImageBlock,
   type MessageRole,
   type Participant,
@@ -14,6 +15,7 @@ import {
 } from '../core/schema';
 import { elementToBlocks } from '../core/html-to-blocks';
 import { normalizeWhitespace } from '../core/sanitize';
+import { fetchAssetData, fetchImageWithCors, MAX_TOTAL_ASSET_BYTES } from '../core/asset-capture';
 import type {
   Compatibility,
   ExtractOptions,
@@ -170,8 +172,6 @@ export abstract class BaseAdapter implements ProviderAdapter {
       }
       if (!blocks.length) continue;
 
-      this.captureImages(el, blocks, data, assetIndex);
-
       const model = this.getMessageModel(el);
       if (model) models.add(model);
       roles.add(role);
@@ -186,6 +186,8 @@ export abstract class BaseAdapter implements ProviderAdapter {
       };
       data.messages.push(message);
     }
+
+    await this.captureAssets(data, assetIndex);
 
     data.models = [...models];
     data.participants = [...roles].map<Participant>((r) => ({ role: r, label: this.roleLabel(r) }));
@@ -217,44 +219,92 @@ export abstract class BaseAdapter implements ProviderAdapter {
     }
   }
 
-  /** Best-effort local image capture via canvas; degrades to url-only. */
-  protected captureImages(
-    el: Element,
-    blocks: ContentBlock[],
+  /**
+   * Captures the actual bytes for every image and downloadable file referenced
+   * in the conversation, using the page's own credentials. Files (spreadsheets,
+   * PDFs, archives…) and images are stored as data URLs on the export so any
+   * renderer can embed or fold them into a folder. Cross-origin images that
+   * cannot be fetched fall back to a canvas snapshot; anything still
+   * unreachable is kept as a link and flagged.
+   */
+  protected async captureAssets(
     data: ConversationExport,
     index: Map<string, Asset>,
-  ): void {
+  ): Promise<void> {
     const imageBlocks: ImageBlock[] = [];
-    collectImageBlocks(blocks, imageBlocks);
-    if (!imageBlocks.length) return;
-    const imgs = Array.from(el.querySelectorAll('img')) as HTMLImageElement[];
+    const fileBlocks: FileBlock[] = [];
+    for (const m of data.messages) collectAssetBlocks(m.blocks, imageBlocks, fileBlocks);
+    if (!imageBlocks.length && !fileBlocks.length) return;
+
     const bySrc = new Map<string, HTMLImageElement>();
-    for (const img of imgs) {
+    for (const img of Array.from(document.querySelectorAll('img')) as HTMLImageElement[]) {
       const src = img.getAttribute('src') || img.getAttribute('data-src') || '';
       if (src) bySrc.set(src, img);
     }
+
+    let totalBytes = 0;
+    const remaining = () => Math.max(0, MAX_TOTAL_ASSET_BYTES - totalBytes);
+
     for (const block of imageBlocks) {
-      let asset = index.get(block.src);
+      const key = block.src;
+      let asset = index.get(key);
       if (!asset) {
-        asset = { id: cryptoRandomId(), kind: 'image', url: block.src };
-        const img = bySrc.get(block.src);
-        const dataUrl = img ? tryCanvasCapture(img) : null;
-        if (dataUrl) {
-          asset.dataUrl = dataUrl;
-          asset.mime = dataUrl.slice(5, dataUrl.indexOf(';'));
-        } else if (!block.src.startsWith('data:')) {
+        asset = { id: cryptoRandomId(), kind: 'image', url: key };
+        let captured = await fetchAssetData(key, remaining());
+        if (!captured) {
+          const dataUrl = tryCanvasCapture(bySrc.get(key));
+          if (dataUrl) captured = { dataUrl, mime: 'image/png', sizeBytes: approxBytes(dataUrl) };
+        }
+        // Third attempt: re-fetch with crossOrigin=anonymous to avoid tainted-canvas failures.
+        if (!captured && key.startsWith('https://')) {
+          captured = await fetchImageWithCors(key);
+        }
+        if (captured) {
+          asset.dataUrl = captured.dataUrl;
+          asset.mime = captured.mime;
+          asset.sizeBytes = captured.sizeBytes;
+          totalBytes += captured.sizeBytes;
+        } else if (!key.startsWith('data:')) {
           asset.missing = true;
           data.warnings.push({
             level: 'info',
             code: 'image-not-embedded',
-            message: 'An image could not be embedded locally and is kept as a link.',
+            message: 'An image could not be captured locally and is kept as a link.',
           });
         }
-        index.set(block.src, asset);
+        index.set(key, asset);
         data.assets.push(asset);
       }
       block.assetId = asset.id;
       if (asset.dataUrl) block.src = asset.dataUrl;
+    }
+
+    for (const block of fileBlocks) {
+      const key = block.src ?? '';
+      if (!key) continue;
+      let asset = index.get(key);
+      if (!asset) {
+        asset = { id: cryptoRandomId(), kind: 'file', url: key, name: block.name, mime: block.mime };
+        const captured = await fetchAssetData(key, remaining());
+        if (captured) {
+          asset.dataUrl = captured.dataUrl;
+          asset.mime = block.mime || captured.mime;
+          asset.sizeBytes = captured.sizeBytes;
+          totalBytes += captured.sizeBytes;
+        } else {
+          asset.missing = true;
+          data.warnings.push({
+            level: 'warning',
+            code: 'file-not-captured',
+            message: `The file "${block.name}" could not be downloaded locally and is kept as a link.`,
+          });
+        }
+        index.set(key, asset);
+        data.assets.push(asset);
+      }
+      block.assetId = asset.id;
+      block.mime = block.mime || asset.mime;
+      block.sizeBytes = asset.sizeBytes;
     }
   }
 
@@ -278,16 +328,24 @@ export abstract class BaseAdapter implements ProviderAdapter {
   }
 }
 
-function collectImageBlocks(blocks: ContentBlock[], out: ImageBlock[]): void {
+function collectAssetBlocks(blocks: ContentBlock[], images: ImageBlock[], files: FileBlock[]): void {
   for (const b of blocks) {
-    if (b.type === 'image') out.push(b);
+    if (b.type === 'image') images.push(b);
+    else if (b.type === 'file') files.push(b);
     else if (b.type === 'artifact' || b.type === 'tool_result' || b.type === 'reasoning') {
-      collectImageBlocks(b.blocks, out);
+      collectAssetBlocks(b.blocks, images, files);
     }
   }
 }
 
-function tryCanvasCapture(img: HTMLImageElement): string | null {
+function approxBytes(dataUrl: string): number {
+  const comma = dataUrl.indexOf(',');
+  const b64 = comma >= 0 ? dataUrl.slice(comma + 1) : '';
+  return Math.floor((b64.length * 3) / 4);
+}
+
+function tryCanvasCapture(img: HTMLImageElement | undefined): string | null {
+  if (!img) return null;
   try {
     if (!img.complete || !img.naturalWidth) return null;
     const canvas = document.createElement('canvas');

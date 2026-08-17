@@ -31,6 +31,22 @@ export function exportTxt(data: ConversationExport, o: ExportOptions): ExportRes
     if (i < data.messages.length - 1) out.push('\n' + '-'.repeat(60) + '\n');
   });
 
+  // Plain text can't embed images or files, so list them as links instead.
+  const assets = data.assets.filter(
+    (a) => (a.kind === 'image' ? o.includeImages : o.includeAttachments) && (a.url || a.dataUrl),
+  );
+  if (assets.length) {
+    out.push('\n' + '='.repeat(60));
+    out.push('FILES & IMAGES');
+    out.push('(Plain text cannot embed files — export as ZIP, PDF, HTML or Markdown to include them.)');
+    out.push('');
+    assets.forEach((a, i) => {
+      const label = a.name || (a.kind === 'image' ? `image-${i + 1}` : `file-${i + 1}`);
+      const ref = a.url || '(captured locally — use another format to save the bytes)';
+      out.push(`- [${a.kind}] ${label}: ${ref}`);
+    });
+  }
+
   const text = (o.utf8Bom ? BOM : '') + out.join('\n');
   const base = baseNameFor(data, o.filenameTemplate);
   return makeResult([text], 'text/plain;charset=utf-8', `${base}.txt`);

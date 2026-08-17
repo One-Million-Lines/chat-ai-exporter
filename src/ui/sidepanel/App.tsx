@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
-import type { ProviderStatus } from '../../core/messaging';
+import type { ProviderStatus, TabNavigatedMessage } from '../../core/messaging';
 import {
   DEFAULT_OPTIONS,
   type ExportFormat,
@@ -46,7 +46,7 @@ export function App() {
   const [presets, setPresets] = useState<Preset[]>([]);
 
   const productShort = typeof __PRODUCT_SHORT__ !== 'undefined' ? __PRODUCT_SHORT__ : 'SaveAIChat';
-  const version = typeof __VERSION__ !== 'undefined' ? __VERSION__ : '0.1.0';
+  const version = typeof __VERSION__ !== 'undefined' ? __VERSION__ : '0.3.0';
 
   const set = useCallback(<K extends keyof ExportOptions>(key: K, value: ExportOptions[K]) => {
     setOptions((o) => {
@@ -92,6 +92,36 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [options]);
 
+  // Auto-refresh when the user navigates to a different chat on the same SPA.
+  // The service worker forwards tabs.onUpdated / tabs.onActivated URL changes.
+  const refreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastNavigatedUrl = useRef<string>('');
+
+  useEffect(() => {
+    const listener = (msg: unknown) => {
+      const m = msg as TabNavigatedMessage;
+      if (m?.type !== 'TAB_NAVIGATED') return;
+      if (m.url === lastNavigatedUrl.current) return; // same URL, no-op
+      lastNavigatedUrl.current = m.url;
+      // Clear stale data immediately so the panel shows "Detecting…"
+      // rather than the previous chat's content.
+      setData(null);
+      setError(null);
+      setReceipt(null);
+      setPreviewHtml(null);
+      setCompleteNote(null);
+      setBusy('detecting');
+      // Debounce: SPAs fire several pushState events during a page load.
+      if (refreshTimerRef.current != null) clearTimeout(refreshTimerRef.current);
+      refreshTimerRef.current = setTimeout(() => void refresh(), 600);
+    };
+    chrome.runtime.onMessage.addListener(listener);
+    return () => {
+      chrome.runtime.onMessage.removeListener(listener);
+      if (refreshTimerRef.current != null) clearTimeout(refreshTimerRef.current);
+    };
+  }, [refresh]);
+
   const doExtract = useCallback(async (id: number, opts: ExportOptions) => {
     setBusy('extracting');
     try {
@@ -136,6 +166,19 @@ export function App() {
     if (!data) return 0;
     return prepareForExport(data, effectiveOptions).messages.length;
   }, [data, effectiveOptions]);
+
+  const assetCounts = useMemo(() => {
+    const counts = { images: 0, files: 0, missing: 0 };
+    if (!data) return counts;
+    for (const a of data.assets) {
+      if (a.missing) counts.missing++;
+      if (a.kind === 'image') counts.images++;
+      else counts.files++;
+    }
+    return counts;
+  }, [data]);
+
+  const activeFormat = useMemo(() => FORMATS.find((f) => f.id === options.format), [options.format]);
 
   const onPreview = useCallback(async () => {
     if (!data) return;
@@ -238,6 +281,15 @@ export function App() {
                 <div class="muted small">
                   {data ? `${data.messages.length} messages detected` : 'Reading conversation…'}
                 </div>
+                {data && (assetCounts.images > 0 || assetCounts.files > 0) && (
+                  <div class="muted small">
+                    {assetCounts.images > 0 && `${assetCounts.images} image${assetCounts.images > 1 ? 's' : ''}`}
+                    {assetCounts.images > 0 && assetCounts.files > 0 && ' · '}
+                    {assetCounts.files > 0 && `${assetCounts.files} file${assetCounts.files > 1 ? 's' : ''}`}
+                    {' captured'}
+                    {assetCounts.missing > 0 && ` · ${assetCounts.missing} kept as link`}
+                  </div>
+                )}
               </div>
               <button class="ghost" onClick={onLoadFull} disabled={busy === 'scanning'}>
                 {busy === 'scanning' ? 'Loading…' : 'Load full chat'}
@@ -293,6 +345,7 @@ export function App() {
                 </button>
               ))}
             </div>
+            {activeFormat && <div class="muted small asset-note">{activeFormat.assetNote}</div>}
           </section>
 
           <section class="card">
@@ -338,6 +391,13 @@ export function App() {
                     value={options.filenameTemplate}
                     onInput={(e) => set('filenameTemplate', (e.target as HTMLInputElement).value)}
                   />
+                </Field>
+                <Field label="Assets">
+                  <select value={options.assetHandling} onChange={(e) => set('assetHandling', (e.target as HTMLSelectElement).value as any)}>
+                    <option value="embed">Embed / bundle in a folder</option>
+                    <option value="download">Save all to a folder & link</option>
+                    <option value="url-only">Reference by link only</option>
+                  </select>
                 </Field>
 
                 <div class="toggles">
@@ -415,10 +475,31 @@ export function App() {
         </>
       )}
 
+      <section class="card about">
+        <div class="row between">
+          <div class="brand-name">About {productShort}</div>
+          <span class="muted tiny">v{version}</span>
+        </div>
+        <p class="muted small about-txt">
+          {productShort} is free and open source. Browse the code, report issues, or contribute on GitHub.
+        </p>
+        <p class="muted small about-txt">
+          Part of the One Million Lines project — try all our tools, all free and open source.
+        </p>
+        <div class="row gap">
+          <a class="ghost sm about-link" href="https://github.com/One-Million-Lines" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a class="ghost sm about-link" href="https://onemillionlines.com" target="_blank" rel="noopener noreferrer">
+            One Million Lines
+          </a>
+        </div>
+      </section>
+
       <footer class="ftr">
         <span class="muted tiny">100% local · no account · no server</span>
-        <a class="tiny" href="https://onemillionlines.com" target="_blank" rel="noopener noreferrer">
-          Made by One Million Lines
+        <a class="tiny" href="https://github.com/One-Million-Lines" target="_blank" rel="noopener noreferrer">
+          Open source
         </a>
         <span class="muted tiny">v{version}</span>
       </footer>

@@ -1,15 +1,17 @@
 import { strToU8, zipSync } from 'fflate';
 import type { ExportOptions } from '../core/options';
-import { baseNameFor, safeFilename } from '../core/filename';
+import { baseNameFor } from '../core/filename';
 import type { ConversationExport } from '../core/schema';
 import { exportHtml } from './html';
 import { exportJson } from './json';
 import { exportMarkdown } from './markdown';
+import { planAssets } from './asset-plan';
 import type { ExportResult } from './types';
 
 /**
- * Complete local archive: main documents, canonical JSON, extracted assets and
- * a manifest with SHA-256 checksums. Everything is produced on-device.
+ * Complete local archive: main documents, canonical JSON, every extracted asset
+ * (images, downloaded files, code snippets) and a manifest with SHA-256
+ * checksums. Everything is produced on-device.
  */
 export async function exportZip(
   data: ConversationExport,
@@ -31,18 +33,9 @@ export async function exportZip(
   await add('conversation.html', new Uint8Array(await html.blob.arrayBuffer()));
   await add('conversation.json', new Uint8Array(await json.blob.arrayBuffer()));
 
-  // Embedded assets.
-  if (o.includeImages || o.includeAttachments) {
-    let idx = 0;
-    for (const asset of data.assets) {
-      if (!asset.dataUrl) continue;
-      const bytes = dataUrlToBytes(asset.dataUrl);
-      if (!bytes) continue;
-      const ext = extFromMime(asset.mime) || 'bin';
-      const path = `assets/${safeFilename(asset.name || `asset-${++idx}`, ext)}`;
-      await add(path, bytes);
-    }
-  }
+  // Every captured asset plus code snippets, laid out under assets/.
+  const plan = planAssets(data, o, { includeCode: true });
+  for (const asset of plan.all) await add(asset.path, asset.bytes);
 
   const manifest = {
     generator: 'SaveAIChat',
@@ -50,11 +43,16 @@ export async function exportZip(
     exportedAt: data.source.exportedAt,
     source: data.source,
     messageCount: data.messages.length,
+    assets: {
+      images: plan.images.length,
+      files: plan.files.length,
+      code: plan.code.length,
+    },
     warnings: data.warnings,
     files: manifestEntries,
   };
   files['manifest.json'] = strToU8(JSON.stringify(manifest, null, 2));
-  files['README.txt'] = strToU8(README(data));
+  files['README.txt'] = strToU8(README(data, plan.images.length, plan.files.length, plan.code.length));
 
   const zipped = zipSync(files, { level: 6 });
   const blob = new Blob([zipped as BlobPart], { type: 'application/zip' });
@@ -71,32 +69,7 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
   }
 }
 
-function dataUrlToBytes(dataUrl: string): Uint8Array | null {
-  try {
-    const b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
-    const bin = atob(b64);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  } catch {
-    return null;
-  }
-}
-
-function extFromMime(mime?: string): string | null {
-  if (!mime) return null;
-  const map: Record<string, string> = {
-    'image/png': 'png',
-    'image/jpeg': 'jpg',
-    'image/gif': 'gif',
-    'image/webp': 'webp',
-    'image/svg+xml': 'svg',
-    'application/pdf': 'pdf',
-  };
-  return map[mime] ?? null;
-}
-
-function README(data: ConversationExport): string {
+function README(data: ConversationExport, images: number, filesN: number, code: number): string {
   return [
     'SaveAIChat export archive',
     '=========================',
@@ -111,7 +84,9 @@ function README(data: ConversationExport): string {
     '  conversation.md    Readable Markdown copy',
     '  conversation.html  Self-contained HTML copy',
     '  conversation.json  Canonical structured data (schema ' + data.schemaVersion + ')',
-    '  assets/            Embedded images/attachments (when captured locally)',
+    `  assets/images/     ${images} embedded image(s)`,
+    `  assets/files/      ${filesN} downloaded file(s) (spreadsheets, PDFs, …)`,
+    `  assets/code/       ${code} code snippet(s) as source files`,
     '  manifest.json      File list with SHA-256 checksums',
     '',
     'Generated locally in your browser. No data left your device.',

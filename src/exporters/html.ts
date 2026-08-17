@@ -19,7 +19,10 @@ export function htmlDocument(data: ConversationExport, o: ExportOptions): string
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="SaveAIChat">
 <title>${escapeHtml(title)}</title>
-<style>${themeCss(o.theme, o.fontFamily, o.fontScale)}</style>
+<style>${themeCss(o.theme, o.fontFamily, o.fontScale)}
+.export-footer{margin-top:2rem;padding:0.75rem 0;border-top:1px solid rgba(128,128,128,0.25);text-align:center;font-size:0.7rem;opacity:0.6;}
+.export-footer a{color:inherit;text-decoration:underline;}
+</style>
 </head>
 <body>
 <div class="container">
@@ -27,6 +30,7 @@ ${o.includeTitlePage ? `<h1 class="doc-title">${escapeHtml(title)}</h1>` : ''}
 ${meta ? `<div class="meta">${meta}</div>` : ''}
 ${conversationBodyHtml(data, o)}
 </div>
+<footer class="export-footer">Exported using <a href="https://onemillionlines.com/browser-extensions" target="_blank" rel="noopener noreferrer">One Million Lines</a> SaveAIChat</footer>
 </body>
 </html>`;
 }

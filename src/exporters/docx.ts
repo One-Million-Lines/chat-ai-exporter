@@ -35,6 +35,24 @@ export async function exportDocx(
   data: ConversationExport,
   o: ExportOptions,
 ): Promise<ExportResult> {
+  let blob: Blob;
+  try {
+    blob = await Packer.toBlob(buildDocxDocument(data, o));
+  } catch {
+    // A malformed/unsupported embedded image can abort packing — retry with
+    // images downgraded to placeholders (originals remain in the assets folder).
+    blob = await Packer.toBlob(buildDocxDocument(data, { ...o, includeImages: false }));
+  }
+  const base = baseNameFor(data, o.filenameTemplate);
+  return {
+    blob,
+    filename: `${base}.docx`,
+    mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    size: blob.size,
+  };
+}
+
+function buildDocxDocument(data: ConversationExport, o: ExportOptions): Document {
   const t = THEMES[o.theme];
   const children: (Paragraph | Table)[] = [];
 
@@ -78,14 +96,7 @@ export async function exportDocx(
     sections: [{ children }],
   });
 
-  const blob = await Packer.toBlob(doc);
-  const base = baseNameFor(data, o.filenameTemplate);
-  return {
-    blob,
-    filename: `${base}.docx`,
-    mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    size: blob.size,
-  };
+  return doc;
 }
 
 function emitBlock(block: ContentBlock, o: ExportOptions, out: (Paragraph | Table)[]): void {
@@ -133,7 +144,11 @@ function emitBlock(block: ContentBlock, o: ExportOptions, out: (Paragraph | Tabl
       if (o.includeImages) emitImage(block, out);
       break;
     case 'file':
-      if (o.includeAttachments) out.push(new Paragraph({ children: [new TextRun(`📎 ${block.name}`)] }));
+      if (o.includeAttachments) {
+        const children = [new TextRun(`📎 ${block.name}`)];
+        if (block.src) children.push(new TextRun({ text: `  ${block.src}`, italics: true }));
+        out.push(new Paragraph({ children }));
+      }
       break;
     case 'citation':
       if (o.includeCitations) {
@@ -244,14 +259,18 @@ function tableToDocx(header: string[], rows: string[][], border: string, headBg:
 }
 
 function emitImage(block: Extract<ContentBlock, { type: 'image' }>, out: (Paragraph | Table)[]): void {
-  if (!block.src.startsWith('data:')) {
+  const m = /^data:image\/(png|jpe?g|gif|bmp);/i.exec(block.src);
+  if (!m) {
+    // Remote, SVG or WebP: Word can't embed reliably — keep a placeholder; the
+    // original file still travels in the assets folder for folder/zip exports.
     out.push(new Paragraph({ children: [new TextRun({ text: `[image: ${block.alt ?? block.src}]`, italics: true })] }));
     return;
   }
   try {
-    const [meta, b64] = block.src.split(',');
+    const b64 = block.src.slice(block.src.indexOf(',') + 1);
     const bytes = base64ToBytes(b64);
-    const type = /png/.test(meta) ? 'png' : /gif/.test(meta) ? 'gif' : /webp/.test(meta) ? 'png' : 'jpg';
+    const fmt = m[1].toLowerCase();
+    const type = fmt === 'jpeg' ? 'jpg' : fmt === 'bmp' ? 'bmp' : fmt;
     const w = Math.min(460, block.width ?? 460);
     const h = block.width && block.height ? Math.round((block.height / block.width) * w) : Math.round(w * 0.6);
     out.push(

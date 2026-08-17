@@ -35,7 +35,9 @@ describe('manifest generation', () => {
     const all = [...m.permissions, ...m.host_permissions];
     expect(all).not.toContain('<all_urls>');
     expect(all).not.toContain('webRequest');
-    expect(all).not.toContain('tabs');
+    // `tabs` is intentionally included (used for onUpdated / onActivated to
+    // detect SPA navigation so the panel refreshes on chat change).
+    expect(all).toContain('tabs');
     expect(all).not.toContain('history');
     expect(all).not.toContain('clipboardRead');
   });

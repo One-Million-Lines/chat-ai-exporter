@@ -1,12 +1,14 @@
 import type {
   CodeBlock,
   ContentBlock,
+  FileBlock,
   InlineRun,
   ListBlock,
   ListItem,
   TableBlock,
 } from './schema';
 import { isSafeUrl, normalizeWhitespace } from './sanitize';
+import { extensionFromUrl, guessMimeFromUrl, nameFromUrl } from './asset-capture';
 
 /**
  * Converts a provider's already-rendered message DOM subtree into the canonical
@@ -105,6 +107,12 @@ function collectFromNode(node: Node, out: ContentBlock[], ignore: string[]): voi
     case 'img': {
       const img = imgToBlock(el as HTMLImageElement);
       if (img) out.push(img);
+      return;
+    }
+    case 'a': {
+      const file = anchorToFileBlock(el as HTMLAnchorElement);
+      if (file) out.push(file);
+      else pushParagraph(el, out);
       return;
     }
     case 'figure': {
@@ -241,6 +249,53 @@ function imgToBlock(img: HTMLImageElement): ContentBlock | null {
     alt: img.getAttribute('alt') || undefined,
     width: w,
     height: h,
+  };
+}
+
+/* --------------------------- files / attachments --------------------------- */
+
+/**
+ * Downloadable file extensions AI assistants commonly generate (spreadsheets,
+ * documents, archives, data). Images are handled separately as <img>.
+ */
+const DOWNLOADABLE_EXTS = new Set([
+  'pdf', 'csv', 'json', 'txt', 'md', 'log',
+  'xls', 'xlsx', 'doc', 'docx', 'ppt', 'pptx', 'rtf', 'odt', 'ods',
+  'zip', 'tar', 'gz', '7z',
+  'py', 'js', 'ts', 'tsx', 'jsx', 'java', 'c', 'cpp', 'cs', 'go', 'rs', 'rb',
+  'sh', 'sql', 'yaml', 'yml', 'xml', 'ipynb', 'parquet', 'wav', 'mp3', 'mp4',
+]);
+
+/**
+ * Recognises an anchor that points at a downloadable, AI-generated file (rather
+ * than an ordinary inline hyperlink). Returns a FileBlock so its bytes can be
+ * captured and delivered; ordinary links fall through to inline text.
+ */
+function anchorToFileBlock(a: HTMLAnchorElement): FileBlock | null {
+  const href = a.getAttribute('href') || '';
+  if (!href || !isSafeUrl(href)) return null;
+
+  const hasDownloadAttr = a.hasAttribute('download');
+  const isBlob = href.startsWith('blob:');
+  const ext = extensionFromUrl(href);
+  const looksLikeFile = !!ext && DOWNLOADABLE_EXTS.has(ext);
+
+  if (!hasDownloadAttr && !isBlob && !looksLikeFile) return null;
+
+  const downloadName = a.getAttribute('download') || '';
+  const text = normalizeWhitespace(a.textContent ?? '');
+  const name =
+    (downloadName && downloadName.trim()) ||
+    (/\.[A-Za-z0-9]{1,8}$/.test(text) ? text : '') ||
+    nameFromUrl(href) ||
+    (text ? `${text}${ext ? '.' + ext : ''}` : '') ||
+    `file${ext ? '.' + ext : ''}`;
+
+  return {
+    type: 'file',
+    name,
+    src: href,
+    mime: guessMimeFromUrl(href),
   };
 }
 

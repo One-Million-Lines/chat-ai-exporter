@@ -34,7 +34,7 @@ export function buildManifest(
     '128': 'icons/icon-128.png',
   };
 
-  const permissions = ['storage', 'downloads', 'scripting', 'activeTab', 'contextMenus'];
+  const permissions = ['storage', 'downloads', 'scripting', 'activeTab', 'contextMenus', 'tabs'];
   if (!isFirefox) permissions.push('sidePanel');
 
   const manifest: Record<string, unknown> = {
