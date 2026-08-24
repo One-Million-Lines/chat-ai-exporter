@@ -30,6 +30,9 @@ interface Receipt {
 }
 
 type Busy = null | 'detecting' | 'scanning' | 'extracting' | 'previewing' | 'exporting';
+type FeedbackType = 'bug' | 'suggestion' | 'praise' | 'other';
+const FEEDBACK_API_URL = 'https://api.onemillionlines.com/api/extension-feedback';
+const FEEDBACK_VERSION = '0.3.1';
 
 export function App() {
   const [status, setStatus] = useState<ProviderStatus | null>(null);
@@ -498,11 +501,135 @@ export function App() {
 
       <footer class="ftr">
         <span class="muted tiny">100% local · no account · no server</span>
+        <FooterActions version={version} />
+      </footer>
+    </div>
+  );
+}
+
+function FooterActions({ version }: { version: string }) {
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+
+  return (
+    <>
+      <div class="row gap">
         <a class="tiny" href="https://github.com/One-Million-Lines" target="_blank" rel="noopener noreferrer">
           Open source
         </a>
+        <a
+          class="tiny"
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            setFeedbackOpen(true);
+          }}
+        >
+          Feedback
+        </a>
         <span class="muted tiny">v{version}</span>
-      </footer>
+      </div>
+      {feedbackOpen && <FeedbackModal onClose={() => setFeedbackOpen(false)} />}
+    </>
+  );
+}
+
+function FeedbackModal({ onClose }: { onClose: () => void }) {
+  const [type, setType] = useState<FeedbackType>('bug');
+  const [description, setDescription] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
+
+  const submit = async () => {
+    const text = description.trim();
+    if (!text) {
+      setError('Please describe your feedback.');
+      return;
+    }
+    setSubmitting(true);
+    setError('');
+    try {
+      const response = await fetch(FEEDBACK_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          extension: 'saveaichat',
+          version: FEEDBACK_VERSION,
+          type,
+          description: text,
+          honeypot,
+          timestamp: new Date().toISOString(),
+        }),
+      });
+      if (!response.ok) throw new Error('Request failed');
+      setSuccess(true);
+      setDescription('');
+      setHoneypot('');
+    } catch {
+      setError('Could not send feedback. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div class="feedback-modal" onClick={(e) => { if (e.currentTarget === e.target) onClose(); }}>
+      <div class="feedback-card">
+        <div class="row between">
+          <div>
+            <div class="brand-name">Send feedback</div>
+            <div class="muted small">Help improve SaveAIChat</div>
+          </div>
+          <button class="ghost sm" onClick={onClose}>Close</button>
+        </div>
+        {success ? (
+          <div class="note">Thanks — your feedback was sent.</div>
+        ) : (
+          <>
+            <Field label="Feedback type">
+              <select value={type} onChange={(e) => setType((e.target as HTMLSelectElement).value as FeedbackType)}>
+                <option value="bug">Bug report</option>
+                <option value="suggestion">Suggestion</option>
+                <option value="praise">Praise</option>
+                <option value="other">Other</option>
+              </select>
+            </Field>
+            <Field label="Description">
+              <textarea
+                class="feedback-textarea"
+                placeholder="Describe your feedback…"
+                maxLength={2000}
+                value={description}
+                onInput={(e) => setDescription((e.target as HTMLTextAreaElement).value)}
+              />
+            </Field>
+            <label class="feedback-honeypot" aria-hidden="true">
+              Leave this empty
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onInput={(e) => setHoneypot((e.target as HTMLInputElement).value)}
+              />
+            </label>
+            {error ? <div class="alert">{error}</div> : null}
+          </>
+        )}
+        <div class="row gap feedback-actions">
+          {success ? (
+            <button class="primary" onClick={onClose}>Done</button>
+          ) : (
+            <>
+              <button class="ghost" onClick={onClose} disabled={submitting}>Cancel</button>
+              <button class="primary" onClick={submit} disabled={submitting}>
+                {submitting ? 'Sending…' : 'Send feedback'}
+              </button>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 {
   "name": "saveaichat",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "SaveAIChat — export ChatGPT, Claude, Gemini and other AI chats to local PDF, DOCX, Markdown, HTML, TXT, JSON, CSV, PNG or ZIP. 100% local, no account, no server.",
   "license": "MIT",
@@ -16,17 +16,21 @@
     "build:claude": "node scripts/build.mjs --product=claude",
     "build:gemini": "node scripts/build.mjs --product=gemini",
     "build:firefox": "node scripts/build.mjs --target=firefox",
-    "build:all": "node scripts/build.mjs --all",
+    "build:all": "node scripts/build.mjs --all --zip",
     "dev": "node scripts/build.mjs --product=universal --watch",
     "zip": "node scripts/build.mjs --all --zip",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:exports": "node scripts/test-exports.mjs"
+    "test:exports": "node scripts/test-exports.mjs",
+    "release": "node scripts/release.mjs",
+    "release:patch": "node scripts/release.mjs patch",
+    "release:minor": "node scripts/release.mjs minor",
+    "release:major": "node scripts/release.mjs major"
   },
   "dependencies": {
     "docx": "^9.0.2",
-    "dompurify": "^3.1.7",
+    "dompurify": "^3.4.14",
     "fflate": "^0.8.2",
     "pdfmake": "^0.2.12",
     "preact": "^10.24.3"

@@ -73,7 +73,7 @@ export class ChatGptAdapter extends BaseAdapter {
    * <img> tags that weren't captured by the base content-root walk, and
    * prepends them so they appear at the top of the user turn.
    */
-  protected override extractBlocks(el: Element, role: MessageRole, o: ExtractOptions): ContentBlock[] {
+  protected override extractBlocks(el: Element, role: MessageRole, _options: ExtractOptions): ContentBlock[] {
     const root = this.getContentRoot(el);
     const blocks = elementToBlocks(root, { ignoreSelectors: this.ignoreSelectors() });
 
