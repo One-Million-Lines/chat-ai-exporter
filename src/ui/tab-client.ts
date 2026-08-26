@@ -5,6 +5,7 @@ import type {
   ProviderStatus,
 } from '../core/messaging';
 import type { ConversationExport } from '../core/schema';
+import { t } from '../core/i18n';
 
 /**
  * Thin client the side panel uses to talk to the active tab's content script.
@@ -39,17 +40,17 @@ async function ensureInjected(tabId: number): Promise<void> {
 
 export async function getStatus(): Promise<{ status: ProviderStatus | null; tabId: number | null; error?: string }> {
   const tab = await activeTab();
-  if (!tab?.id) return { status: null, tabId: null, error: 'No active tab.' };
+  if (!tab?.id) return { status: null, tabId: null, error: t('noActiveTab') };
   try {
     await ensureInjected(tab.id);
     const res = await send(tab.id, { type: 'DETECT' });
     if (res.type === 'STATUS') return { status: res.status, tabId: tab.id };
-    return { status: null, tabId: tab.id, error: 'Unexpected response.' };
+    return { status: null, tabId: tab.id, error: t('unexpectedResponse') };
   } catch (e) {
     return {
       status: null,
       tabId: tab.id,
-      error: 'This page is not a supported AI chat, or needs a reload after installing.',
+      error: t('unsupportedOrReload'),
     };
   }
 }
@@ -57,7 +58,7 @@ export async function getStatus(): Promise<{ status: ProviderStatus | null; tabI
 export async function ensureComplete(tabId: number): Promise<CompletenessResult> {
   const res = await send(tabId, { type: 'ENSURE_COMPLETE' });
   if (res.type === 'COMPLETENESS') return res.result;
-  throw new Error(res.type === 'ERROR' ? res.message : 'Could not scan the conversation.');
+  throw new Error(res.type === 'ERROR' ? res.message : t('couldNotScanConversation'));
 }
 
 export async function extract(
@@ -67,5 +68,5 @@ export async function extract(
 ): Promise<ConversationExport> {
   const res = await send(tabId, { type: 'EXTRACT', includeReasoning, includeToolOutput });
   if (res.type === 'EXTRACTED') return res.data;
-  throw new Error(res.type === 'ERROR' ? res.message : 'Extraction failed.');
+  throw new Error(res.type === 'ERROR' ? res.message : t('extractionFailed'));
 }

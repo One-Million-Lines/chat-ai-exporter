@@ -1,5 +1,6 @@
 import type { ExportOptions } from '../core/options';
 import { baseNameFor } from '../core/filename';
+import { t, uiLanguage } from '../core/i18n';
 import type { ConversationExport } from '../core/schema';
 import { conversationBodyHtml, escapeHtml } from './render-html';
 import { themeCss } from './theme';
@@ -13,7 +14,7 @@ export function htmlDocument(data: ConversationExport, o: ExportOptions): string
     .join('');
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${escapeHtml(uiLanguage())}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +31,7 @@ ${o.includeTitlePage ? `<h1 class="doc-title">${escapeHtml(title)}</h1>` : ''}
 ${meta ? `<div class="meta">${meta}</div>` : ''}
 ${conversationBodyHtml(data, o)}
 </div>
-<footer class="export-footer">Exported using <a href="https://onemillionlines.com/browser-extensions" target="_blank" rel="noopener noreferrer">One Million Lines</a> SaveAIChat</footer>
+<footer class="export-footer">${t('htmlFooter', '<a href="https://onemillionlines.com/browser-extensions" target="_blank" rel="noopener noreferrer">One Million Lines</a>')}</footer>
 </body>
 </html>`;
 }

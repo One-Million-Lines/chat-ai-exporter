@@ -1,6 +1,7 @@
 import type { ExportOptions } from '../core/options';
 import { baseNameFor } from '../core/filename';
 import { parseInlineMarkdown } from '../core/inline-md';
+import { t as msg } from '../core/i18n';
 import type { ContentBlock, ConversationExport, InlineRun } from '../core/schema';
 import { THEMES } from './theme';
 import { buildMeta, titleFor, type ExportResult } from './types';
@@ -85,7 +86,7 @@ export function buildPdfDocDefinition(data: ConversationExport, o: ExportOptions
   }
 
   if (o.tableOfContents) {
-    content.push({ toc: { title: { text: 'Contents', style: 'h2' } }, margin: [0, 0, 0, 12] });
+    content.push({ toc: { title: { text: msg('pdfContents'), style: 'h2' } }, margin: [0, 0, 0, 12] });
   }
 
   data.messages.forEach((m, i) => {
@@ -129,7 +130,7 @@ export function buildPdfDocDefinition(data: ConversationExport, o: ExportOptions
     footer: (currentPage: number, pageCount: number) => ({
       columns: [
         { text: o.includeSourceUrl ? data.source.url : '', fontSize: 7, color: t.muted, margin: [MARGINS[o.margins], 0, 0, 0] },
-        { text: 'Exported using One Million Lines SaveAIChat', alignment: 'center', fontSize: 7, color: t.muted },
+        { text: msg('exportedUsingOml'), alignment: 'center', fontSize: 7, color: t.muted },
         { text: `${currentPage} / ${pageCount}`, alignment: 'right', fontSize: 7, color: t.muted, margin: [0, 0, MARGINS[o.margins], 0] },
       ],
     }),
@@ -171,7 +172,7 @@ function pushBlock(block: ContentBlock, o: ExportOptions, out: PdfContent[]): vo
       } else if (o.includeImages) {
         // pdfmake can't embed SVG/WebP/remote images; keep a readable placeholder
         // (the original travels in the assets folder for folder/zip exports).
-        out.push({ text: `[image: ${block.alt ?? block.src}]`, italics: true, color: t.muted });
+        out.push({ text: `[${msg('blockImage')}: ${block.alt ?? block.src}]`, italics: true, color: t.muted });
       }
       break;
     case 'file':
@@ -189,18 +190,18 @@ function pushBlock(block: ContentBlock, o: ExportOptions, out: PdfContent[]): vo
       }
       break;
     case 'artifact':
-      out.push({ text: `Artifact${block.title ? ': ' + block.title : ''}`, bold: true, margin: [0, 4, 0, 2] });
+      out.push({ text: `${msg('blockArtifact')}${block.title ? ': ' + block.title : ''}`, bold: true, margin: [0, 4, 0, 2] });
       for (const b of block.blocks) pushBlock(b, o, out);
       break;
     case 'tool_call':
-      if (o.includeToolOutput) out.push({ text: `Tool: ${block.name ?? ''}\n${block.input ?? ''}`, style: 'code', margin: [0, 2, 0, 2] });
+      if (o.includeToolOutput) out.push({ text: `${msg('blockTool')}: ${block.name ?? ''}\n${block.input ?? ''}`, style: 'code', margin: [0, 2, 0, 2] });
       break;
     case 'tool_result':
       if (o.includeToolOutput) for (const b of block.blocks) pushBlock(b, o, out);
       break;
     case 'reasoning':
       if (o.includeReasoning) {
-        out.push({ text: block.label ?? 'Reasoning', italics: true, color: t.muted, margin: [0, 4, 0, 2] });
+        out.push({ text: block.label ?? msg('reasoning'), italics: true, color: t.muted, margin: [0, 4, 0, 2] });
         for (const b of block.blocks) pushBlock(b, o, out);
       }
       break;

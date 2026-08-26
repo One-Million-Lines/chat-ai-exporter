@@ -14,6 +14,7 @@ import {
   type ProviderId,
 } from '../core/schema';
 import { elementToBlocks } from '../core/html-to-blocks';
+import { t } from '../core/i18n';
 import { normalizeWhitespace } from '../core/sanitize';
 import { fetchAssetData, fetchImageWithCors, MAX_TOTAL_ASSET_BYTES } from '../core/asset-capture';
 import type {
@@ -37,6 +38,7 @@ export function delay(ms: number): Promise<void> {
 export abstract class BaseAdapter implements ProviderAdapter {
   abstract readonly id: ProviderId;
   get label(): string {
+    if (this.id === 'generic') return t('providerGeneric');
     return PROVIDER_LABELS[this.id];
   }
 
@@ -79,8 +81,8 @@ export abstract class BaseAdapter implements ProviderAdapter {
   protected getConversationTitle(): string {
     // Strip a trailing " — Provider" / " | Provider" segment generically so we
     // don't embed every provider name in the shared core.
-    const t = document.title.replace(/\s*[|\-–—][^|\-–—]{0,24}$/, '');
-    return normalizeWhitespace(t) || document.title || 'Conversation';
+    const title = document.title.replace(/\s*[|\-–—][^|\-–—]{0,24}$/, '');
+    return normalizeWhitespace(title) || document.title || t('conversationFallback');
   }
 
   protected getConversationId(url: URL): string | undefined {
@@ -145,7 +147,7 @@ export abstract class BaseAdapter implements ProviderAdapter {
       note:
         stable >= 3
           ? undefined
-          : 'Message count was still changing when scanning stopped. Export may be partial.',
+          : t('partialScanWarning'),
     };
   }
 
@@ -196,7 +198,7 @@ export abstract class BaseAdapter implements ProviderAdapter {
       data.warnings.push({
         level: 'error',
         code: 'no-messages',
-        message: `${this.label}: no messages were detected. The page layout may have changed.`,
+        message: t('warningNoMessages', this.label),
       });
     }
     return data;
@@ -207,15 +209,15 @@ export abstract class BaseAdapter implements ProviderAdapter {
   protected roleLabel(role: MessageRole): string {
     switch (role) {
       case 'user':
-        return 'You';
+        return t('roleYou');
       case 'assistant':
         return this.label;
       case 'system':
-        return 'System';
+        return t('roleSystem');
       case 'tool':
-        return 'Tool';
+        return t('roleTool');
       default:
-        return 'Message';
+        return t('roleMessage');
     }
   }
 
@@ -269,7 +271,7 @@ export abstract class BaseAdapter implements ProviderAdapter {
           data.warnings.push({
             level: 'info',
             code: 'image-not-embedded',
-            message: 'An image could not be captured locally and is kept as a link.',
+            message: t('warningImageKeptLink'),
           });
         }
         index.set(key, asset);
@@ -296,7 +298,7 @@ export abstract class BaseAdapter implements ProviderAdapter {
           data.warnings.push({
             level: 'warning',
             code: 'file-not-captured',
-            message: `The file "${block.name}" could not be downloaded locally and is kept as a link.`,
+            message: t('warningFileKeptLink', block.name),
           });
         }
         index.set(key, asset);

@@ -130,6 +130,7 @@ async function buildProduct(config, product, target) {
 
   // Icons.
   copyDir(resolve(ROOT, 'public/icons'), resolve(outDir, 'icons'));
+  copyDir(resolve(ROOT, 'public/_locales'), resolve(outDir, '_locales'));
 
   // Reports.
   const report = manifestReport(productCfg, target);

@@ -9,6 +9,8 @@
  * clicking the reload button.
  */
 
+import { t } from '../core/i18n';
+
 declare const browser: typeof chrome | undefined;
 const ext: typeof chrome = typeof browser !== 'undefined' ? (browser as typeof chrome) : chrome;
 
@@ -25,7 +27,7 @@ ext.runtime.onInstalled.addListener(() => {
     ext.contextMenus?.create(
       {
         id: 'saveaichat-export',
-        title: 'Export selected AI messages',
+        title: t('contextMenuExportSelected'),
         contexts: ['selection', 'page'],
       },
       () => void ext.runtime.lastError,

@@ -4,6 +4,7 @@ import type {
   ContentRequest,
   ContentResponse,
 } from '../core/messaging';
+import { t } from '../core/i18n';
 
 /**
  * Content script injected into supported provider pages. It:
@@ -47,7 +48,7 @@ async function handle(msg: ContentRequest): Promise<ContentResponse> {
     case 'HIGHLIGHT':
       return { type: 'PONG' };
     default:
-      return { type: 'ERROR', message: 'Unknown request' };
+      return { type: 'ERROR', message: t('unknownRequest') };
   }
 }
 
@@ -69,9 +70,12 @@ function injectButton(): void {
   const btn = document.createElement('button');
   btn.id = BUTTON_ID;
   btn.type = 'button';
-  btn.title = 'Export this chat (SaveAIChat)';
-  btn.setAttribute('aria-label', 'Export this chat with SaveAIChat');
-  btn.innerHTML = `${downloadIcon()}<span>Export</span>`;
+  btn.title = t('contentExportTitle');
+  btn.setAttribute('aria-label', t('contentExportAria'));
+  btn.innerHTML = downloadIcon();
+  const label = document.createElement('span');
+  label.textContent = t('contentExportButton');
+  btn.append(label);
   Object.assign(btn.style, {
     position: 'fixed',
     right: '18px',

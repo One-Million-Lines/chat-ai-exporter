@@ -1,11 +1,20 @@
 import type { ExportOptions } from '../core/options';
 import { baseNameFor } from '../core/filename';
+import { t } from '../core/i18n';
 import type { ConversationExport } from '../core/schema';
 import { BOM, makeResult, messageToPlain, type ExportResult } from './types';
 
 /** One row per message; complex blocks JSON-encoded. Formula-injection safe. */
 export function exportCsv(data: ConversationExport, o: ExportOptions): ExportResult {
-  const header = ['index', 'role', 'author', 'model', 'created_at', 'text', 'blocks_json'];
+  const header = [
+    t('csvIndex'),
+    t('csvRole'),
+    t('csvAuthor'),
+    t('csvModel'),
+    t('csvCreatedAt'),
+    t('csvText'),
+    t('csvBlocksJson'),
+  ];
   const rows: string[] = [header.map(csvCell).join(',')];
 
   data.messages.forEach((m, i) => {

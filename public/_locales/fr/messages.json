@@ -1,0 +1,680 @@
+{
+  "extNameUniversal": {
+    "message": "SaveAIChat – exportateur de chats IA pour ChatGPT, Claude et Gemini"
+  },
+  "extShortNameUniversal": {
+    "message": "SaveAIChat"
+  },
+  "extDescUniversal": {
+    "message": "Exportez vos chats IA en PDF, Word, Markdown, HTML, JSON ou ZIP locaux. Privé, complet, sans compte ni serveur."
+  },
+  "actionTitleUniversal": {
+    "message": "SaveAIChat — exporter ce chat"
+  },
+  "extNameChatgpt": {
+    "message": "Exportateur ChatGPT par SaveAIChat"
+  },
+  "extShortNameChatgpt": {
+    "message": "Exportateur ChatGPT"
+  },
+  "extDescChatgpt": {
+    "message": "Exportez les conversations ChatGPT en PDF, Word, Markdown, HTML, JSON ou ZIP locaux. Privé, complet, sans compte ni serveur."
+  },
+  "actionTitleChatgpt": {
+    "message": "Exportateur ChatGPT — exporter ce chat"
+  },
+  "extNameClaude": {
+    "message": "Exportateur Claude par SaveAIChat"
+  },
+  "extShortNameClaude": {
+    "message": "Exportateur Claude"
+  },
+  "extDescClaude": {
+    "message": "Exportez les chats et artefacts Claude en PDF, Word, Markdown, HTML, JSON ou ZIP locaux. Privé, complet, sans compte ni serveur."
+  },
+  "actionTitleClaude": {
+    "message": "Exportateur Claude — exporter ce chat"
+  },
+  "extNameGemini": {
+    "message": "Exportateur Gemini par SaveAIChat"
+  },
+  "extShortNameGemini": {
+    "message": "Exportateur Gemini"
+  },
+  "extDescGemini": {
+    "message": "Exportez les conversations Google Gemini en PDF, Word, Markdown, HTML, JSON ou ZIP locaux. Privé, complet, sans compte ni serveur."
+  },
+  "actionTitleGemini": {
+    "message": "Exportateur Gemini — exporter ce chat"
+  },
+  "cmdOpenExportPanel": {
+    "message": "Ouvrir le panneau d’export"
+  },
+  "brandSubtitle": {
+    "message": "Exportateur de chats IA"
+  },
+  "rescanPage": {
+    "message": "Réanalyser cette page"
+  },
+  "noSupportedChatDetected": {
+    "message": "Aucun chat IA compatible détecté"
+  },
+  "detectingConversation": {
+    "message": "Détection de la conversation…"
+  },
+  "emptyOpenConversation": {
+    "message": "Ouvrez une conversation sur ChatGPT, Claude ou Gemini, puis rouvrez ce panneau."
+  },
+  "emptyReloadChatTab": {
+    "message": "Si vous venez d’installer l’extension, rechargez l’onglet du chat pour que l’exportateur s’attache."
+  },
+  "conversationFallback": {
+    "message": "Conversation"
+  },
+  "messagesDetected": {
+    "message": "$1 messages détectés"
+  },
+  "readingConversation": {
+    "message": "Lecture de la conversation…"
+  },
+  "assetSummaryImages": {
+    "message": "$1 images capturées"
+  },
+  "assetSummaryFiles": {
+    "message": "$1 fichiers capturés"
+  },
+  "assetSummaryImagesFiles": {
+    "message": "$1 images · $2 fichiers capturés"
+  },
+  "assetSummaryMissing": {
+    "message": "$1 conservés comme liens"
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "loadFullChat": {
+    "message": "Charger tout le chat"
+  },
+  "fullConversationLoaded": {
+    "message": "Conversation complète chargée — $1 messages détectés."
+  },
+  "couldNotConfirmCompleteness": {
+    "message": "Impossible de confirmer que tout est complet."
+  },
+  "partialScanWarning": {
+    "message": "Le nombre de messages changeait encore à l’arrêt de l’analyse. L’export peut être partiel."
+  },
+  "extractionFailed": {
+    "message": "Échec de l’extraction."
+  },
+  "scanFailed": {
+    "message": "Échec de l’analyse."
+  },
+  "exportFailed": {
+    "message": "Échec de l’export."
+  },
+  "whatToExport": {
+    "message": "Éléments à exporter"
+  },
+  "selectionEverything": {
+    "message": "Tout"
+  },
+  "selectionAiOnly": {
+    "message": "IA uniquement"
+  },
+  "selectionYouOnly": {
+    "message": "Vous uniquement"
+  },
+  "selectionPick": {
+    "message": "Choisir…"
+  },
+  "selectedMessagesWillExport": {
+    "message": "$1 messages seront exportés"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "optionsAppearance": {
+    "message": "Options et apparence"
+  },
+  "theme": {
+    "message": "Thème"
+  },
+  "themeLight": {
+    "message": "Clair"
+  },
+  "themeDark": {
+    "message": "Sombre"
+  },
+  "themeMinimal": {
+    "message": "Minimal"
+  },
+  "themeBusiness": {
+    "message": "Professionnel"
+  },
+  "pageSize": {
+    "message": "Taille de page"
+  },
+  "orientation": {
+    "message": "Orientation"
+  },
+  "portrait": {
+    "message": "Portrait"
+  },
+  "landscape": {
+    "message": "Paysage"
+  },
+  "fontScale": {
+    "message": "Échelle de police"
+  },
+  "filename": {
+    "message": "Nom du fichier"
+  },
+  "assets": {
+    "message": "Ressources"
+  },
+  "assetHandlingEmbed": {
+    "message": "Intégrer / regrouper dans un dossier"
+  },
+  "assetHandlingDownload": {
+    "message": "Tout enregistrer dans un dossier et lier"
+  },
+  "assetHandlingUrlOnly": {
+    "message": "Référencer uniquement par lien"
+  },
+  "roles": {
+    "message": "Rôles"
+  },
+  "timestamps": {
+    "message": "Horodatages"
+  },
+  "modelLabels": {
+    "message": "Libellés de modèle"
+  },
+  "images": {
+    "message": "Images"
+  },
+  "citations": {
+    "message": "Citations"
+  },
+  "reasoning": {
+    "message": "Raisonnement"
+  },
+  "toolOutput": {
+    "message": "Sortie d’outil"
+  },
+  "titlePage": {
+    "message": "Page de titre"
+  },
+  "sourceUrl": {
+    "message": "URL source"
+  },
+  "tableOfContents": {
+    "message": "Table des matières"
+  },
+  "pageBreakPerTurn": {
+    "message": "Saut de page par tour"
+  },
+  "redactLocally": {
+    "message": "Masquer localement"
+  },
+  "emails": {
+    "message": "E-mails"
+  },
+  "phones": {
+    "message": "Téléphones"
+  },
+  "secretsKeys": {
+    "message": "Secrets/clés"
+  },
+  "savePreset": {
+    "message": "Enregistrer le préréglage"
+  },
+  "presetNamePrompt": {
+    "message": "Nom du préréglage ?"
+  },
+  "rendering": {
+    "message": "Rendu…"
+  },
+  "preview": {
+    "message": "Aperçu"
+  },
+  "exporting": {
+    "message": "Export…"
+  },
+  "exportFormat": {
+    "message": "Exporter $1"
+  },
+  "savedLocally": {
+    "message": "✓ Enregistré localement"
+  },
+  "receiptSummary": {
+    "message": "$1 · $2 messages · $3 ressources intégrées"
+  },
+  "receiptSummaryWarnings": {
+    "message": "$1 · $2 messages · $3 ressources intégrées · $4 avertissements"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "exportPreviewTitle": {
+    "message": "Aperçu de l’export"
+  },
+  "aboutProduct": {
+    "message": "À propos de $1"
+  },
+  "aboutText": {
+    "message": "$1 est gratuit et open source. Consultez le code, signalez des problèmes ou contribuez sur GitHub."
+  },
+  "omlText": {
+    "message": "Fait partie du projet One Million Lines — essayez tous nos outils, gratuits et open source."
+  },
+  "openSource": {
+    "message": "Open source"
+  },
+  "feedback": {
+    "message": "Retour"
+  },
+  "footerPrivacy": {
+    "message": "100 % local · sans compte · sans serveur"
+  },
+  "sendFeedback": {
+    "message": "Envoyer un retour"
+  },
+  "helpImprove": {
+    "message": "Aidez à améliorer SaveAIChat"
+  },
+  "thanksFeedbackSent": {
+    "message": "Merci — votre retour a été envoyé."
+  },
+  "feedbackType": {
+    "message": "Type de retour"
+  },
+  "bugReport": {
+    "message": "Rapport de bug"
+  },
+  "suggestion": {
+    "message": "Suggestion"
+  },
+  "praise": {
+    "message": "Éloge"
+  },
+  "other": {
+    "message": "Autre"
+  },
+  "description": {
+    "message": "Description"
+  },
+  "describeFeedbackPlaceholder": {
+    "message": "Décrivez votre retour…"
+  },
+  "leaveThisEmpty": {
+    "message": "Laissez ce champ vide"
+  },
+  "done": {
+    "message": "Terminé"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "sending": {
+    "message": "Envoi…"
+  },
+  "pleaseDescribeFeedback": {
+    "message": "Veuillez décrire votre retour."
+  },
+  "couldNotSendFeedback": {
+    "message": "Impossible d’envoyer le retour. Veuillez réessayer."
+  },
+  "all": {
+    "message": "Tout"
+  },
+  "none": {
+    "message": "Aucun"
+  },
+  "invert": {
+    "message": "Inverser"
+  },
+  "formatPdfDescription": {
+    "message": "Document imprimable et consultable"
+  },
+  "formatPdfAssetNote": {
+    "message": "Les images sont intégrées ; les autres fichiers (p. ex. .xlsx, .zip) et le code sont enregistrés dans un dossier de ressources et fournis en .zip."
+  },
+  "formatDocxLabel": {
+    "message": "Word (DOCX)"
+  },
+  "formatDocxDescription": {
+    "message": "Document modifiable"
+  },
+  "formatDocxAssetNote": {
+    "message": "Les images sont intégrées ; les autres fichiers et le code sont enregistrés dans un dossier de ressources et fournis en .zip."
+  },
+  "formatMarkdownDescription": {
+    "message": "Portable, adapté au PKM"
+  },
+  "formatMarkdownAssetNote": {
+    "message": "Images, fichiers et code sont enregistrés dans un dossier de ressources et liés (fourni en .zip)."
+  },
+  "formatHtmlDescription": {
+    "message": "Page web autonome"
+  },
+  "formatHtmlAssetNote": {
+    "message": "Les images sont intégrées ; les autres fichiers et le code sont enregistrés dans un dossier de ressources (fourni en .zip)."
+  },
+  "formatTxtLabel": {
+    "message": "Texte brut"
+  },
+  "formatTxtDescription": {
+    "message": "Copie universelle"
+  },
+  "formatTxtAssetNote": {
+    "message": "Le texte brut ne peut pas inclure d’images ni de fichiers : ils sont listés en liens à la fin. Utilisez PDF, HTML, Markdown, DOCX ou ZIP pour les inclure."
+  },
+  "formatJsonDescription": {
+    "message": "Sauvegarde structurée"
+  },
+  "formatJsonAssetNote": {
+    "message": "Les images et fichiers capturés sont intégrés comme données dans le JSON."
+  },
+  "formatCsvDescription": {
+    "message": "Une ligne par message"
+  },
+  "formatCsvAssetNote": {
+    "message": "Le CSV ne peut pas inclure d’images ni de fichiers : ils sont seulement référencés par lien. Utilisez PDF, HTML, Markdown, DOCX ou ZIP pour les inclure."
+  },
+  "formatPngLabel": {
+    "message": "Image (PNG)"
+  },
+  "formatPngDescription": {
+    "message": "Partage visuel rapide"
+  },
+  "formatPngAssetNote": {
+    "message": "Les images intégrées sont dessinées dans l’image ; les fichiers séparés ne peuvent pas être inclus."
+  },
+  "formatZipLabel": {
+    "message": "Archive ZIP"
+  },
+  "formatZipDescription": {
+    "message": "Tout + ressources"
+  },
+  "formatZipAssetNote": {
+    "message": "Inclut Markdown, HTML, JSON ainsi que chaque image, fichier et extrait de code."
+  },
+  "metaModel": {
+    "message": "Modèle"
+  },
+  "metaSource": {
+    "message": "Source"
+  },
+  "metaExported": {
+    "message": "Exporté"
+  },
+  "metaCreated": {
+    "message": "Créé"
+  },
+  "defaultDocumentTitle": {
+    "message": "Conversation IA"
+  },
+  "blockImage": {
+    "message": "image"
+  },
+  "blockFile": {
+    "message": "fichier"
+  },
+  "blockArtifact": {
+    "message": "artefact"
+  },
+  "blockTool": {
+    "message": "outil"
+  },
+  "thinking": {
+    "message": "Réflexion"
+  },
+  "pdfContents": {
+    "message": "Sommaire"
+  },
+  "exportedUsingOml": {
+    "message": "Exporté avec One Million Lines SaveAIChat"
+  },
+  "htmlFooter": {
+    "message": "Exporté avec $1 SaveAIChat"
+  },
+  "filesAndImagesTitle": {
+    "message": "FICHIERS ET IMAGES"
+  },
+  "plainTextCannotEmbed": {
+    "message": "Le texte brut ne peut pas intégrer de fichiers : exportez en ZIP, PDF, HTML ou Markdown pour les inclure."
+  },
+  "capturedLocallyUseAnotherFormat": {
+    "message": "capturé localement — utilisez un autre format pour enregistrer les octets"
+  },
+  "zipReadmeTitle": {
+    "message": "Archive d’export SaveAIChat"
+  },
+  "bundleReadmeTitle": {
+    "message": "Export SaveAIChat"
+  },
+  "mainDocument": {
+    "message": "Document principal : $1"
+  },
+  "archiveKeepsTogetherLine1": {
+    "message": "Cette archive regroupe la conversation avec tout ce que l’IA"
+  },
+  "archiveKeepsTogetherLine2": {
+    "message": "a produit. Ouvrez le document principal ; les fichiers liés sont dans le dossier des ressources."
+  },
+  "generatedLocally": {
+    "message": "Généré localement dans votre navigateur. Aucune donnée n’a quitté votre appareil."
+  },
+  "archiveTitle": {
+    "message": "Titre :   $1"
+  },
+  "archiveProvider": {
+    "message": "Fournisseur : $1"
+  },
+  "archiveSource": {
+    "message": "Source :  $1"
+  },
+  "archiveExported": {
+    "message": "Exporté : $1"
+  },
+  "archiveMessages": {
+    "message": "Messages : $1"
+  },
+  "archiveContents": {
+    "message": "Contenu :"
+  },
+  "archiveMd": {
+    "message": "conversation.md    Copie Markdown lisible"
+  },
+  "archiveHtml": {
+    "message": "conversation.html  Copie HTML autonome"
+  },
+  "archiveJson": {
+    "message": "conversation.json  Données structurées canoniques (schéma $1)"
+  },
+  "archiveImages": {
+    "message": "assets/images/     $1 image(s) intégrée(s)"
+  },
+  "archiveFiles": {
+    "message": "assets/files/      $1 fichier(s) téléchargé(s) (tableurs, PDF, …)"
+  },
+  "archiveCode": {
+    "message": "assets/code/       $1 extrait(s) de code comme fichiers source"
+  },
+  "archiveManifest": {
+    "message": "manifest.json      Liste des fichiers avec sommes SHA-256"
+  },
+  "bundleImages": {
+    "message": "assets/images/  $1 image(s)"
+  },
+  "bundleFiles": {
+    "message": "assets/files/   $1 fichier(s) joint(s)"
+  },
+  "bundleCode": {
+    "message": "assets/code/    $1 extrait(s) de code"
+  },
+  "roleYou": {
+    "message": "Vous"
+  },
+  "roleSystem": {
+    "message": "Système"
+  },
+  "roleTool": {
+    "message": "Outil"
+  },
+  "roleMessage": {
+    "message": "Message"
+  },
+  "providerGeneric": {
+    "message": "Chat IA"
+  },
+  "warningNoMessages": {
+    "message": "$1 : aucun message détecté. La mise en page a peut-être changé."
+  },
+  "warningImageKeptLink": {
+    "message": "Une image n’a pas pu être capturée localement et reste sous forme de lien."
+  },
+  "warningFileKeptLink": {
+    "message": "Le fichier « $1 » n’a pas pu être téléchargé localement et reste sous forme de lien."
+  },
+  "contentExportTitle": {
+    "message": "Exporter ce chat (SaveAIChat)"
+  },
+  "contentExportAria": {
+    "message": "Exporter ce chat avec SaveAIChat"
+  },
+  "contentExportButton": {
+    "message": "Exporter"
+  },
+  "unknownRequest": {
+    "message": "Requête inconnue"
+  },
+  "noActiveTab": {
+    "message": "Aucun onglet actif."
+  },
+  "unexpectedResponse": {
+    "message": "Réponse inattendue."
+  },
+  "unsupportedOrReload": {
+    "message": "Cette page n’est pas un chat IA compatible ou doit être rechargée après l’installation."
+  },
+  "couldNotScanConversation": {
+    "message": "Impossible d’analyser la conversation."
+  },
+  "contextMenuExportSelected": {
+    "message": "Exporter les messages IA sélectionnés"
+  },
+  "pageSizeA4": {
+    "message": "A4"
+  },
+  "pageSizeLetter": {
+    "message": "Letter"
+  },
+  "pageSizeLegal": {
+    "message": "Legal"
+  },
+  "tableColumn": {
+    "message": "Colonne $1"
+  },
+  "csvIndex": {
+    "message": "index"
+  },
+  "csvRole": {
+    "message": "rôle"
+  },
+  "csvAuthor": {
+    "message": "auteur"
+  },
+  "csvModel": {
+    "message": "modèle"
+  },
+  "csvCreatedAt": {
+    "message": "créé_le"
+  },
+  "csvText": {
+    "message": "texte"
+  },
+  "csvBlocksJson": {
+    "message": "blocs_json"
+  },
+  "redacted": {
+    "message": "[masqué]"
+  },
+  "defaultImageName": {
+    "message": "image-$1"
+  },
+  "defaultFileName": {
+    "message": "fichier-$1"
+  },
+  "unsupportedFormat": {
+    "message": "Format non pris en charge : $1"
+  },
+  "pngEncodingFailed": {
+    "message": "Échec de l’encodage PNG"
+  },
+  "readFailed": {
+    "message": "Échec de la lecture"
+  },
+  "optionsTitle": {
+    "message": "SaveAIChat — Paramètres et aide"
+  },
+  "optionsIntro": {
+    "message": "Exportez vos conversations IA dans des fichiers locaux propres : privés, complets et bien formatés. Tout s’exécute dans votre navigateur. Sans compte, sans serveur, sans envoi."
+  },
+  "optionsHowToUse": {
+    "message": "Mode d’emploi"
+  },
+  "optionsUseOpenConversation": {
+    "message": "Ouvrez une conversation sur un site IA compatible."
+  },
+  "optionsUseClickExport": {
+    "message": "Cliquez sur le bouton Exporter dans le coin de la page, sur l’icône de la barre d’outils ou appuyez sur Alt/Option + Maj + E."
+  },
+  "optionsUsePickExport": {
+    "message": "Choisissez quoi exporter, sélectionnez un format, prévisualisez, puis exportez localement."
+  },
+  "optionsSupportedProviders": {
+    "message": "Fournisseurs compatibles"
+  },
+  "optionsDegradedNote": {
+    "message": "* Adaptateurs au mieux, marqués « dégradés » dans le panneau pendant la consolidation de leurs mises en page."
+  },
+  "optionsFormatsHeading": {
+    "message": "Formats"
+  },
+  "optionsFormatsText": {
+    "message": "PDF · DOCX · Markdown · HTML · TXT · JSON · CSV · PNG · ZIP — tout est généré localement."
+  },
+  "optionsPrivacyHeading": {
+    "message": "Confidentialité"
+  },
+  "optionsPrivacyLocal": {
+    "message": "L’extraction des conversations et tous les rendus de fichiers s’exécutent sur l’appareil."
+  },
+  "optionsPrivacyNoServer": {
+    "message": "Aucun texte de chat, prompt, réponse, image, URL ou titre n’est envoyé à un serveur."
+  },
+  "optionsPrivacyStorage": {
+    "message": "Seuls vos paramètres et préréglages sont stockés dans le stockage local du navigateur."
+  },
+  "optionsPrivacyPermissions": {
+    "message": "Les autorisations se limitent aux sites IA utilisés et aux téléchargements locaux."
+  },
+  "optionsOpenSourceHeading": {
+    "message": "Open source"
+  },
+  "optionsOpenSourceText": {
+    "message": "SaveAIChat est open source et fait partie de onemillionlines.com. Les contributions et corrections d’adaptateurs sont bienvenues."
+  },
+  "compatSupported": {
+    "message": "compatible"
+  },
+  "compatDegraded": {
+    "message": "dégradé"
+  },
+  "compatUnavailable": {
+    "message": "indisponible"
+  }
+}

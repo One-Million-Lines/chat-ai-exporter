@@ -1,5 +1,6 @@
 import type { ExportOptions } from '../core/options';
 import type { ContentBlock, ConversationExport } from '../core/schema';
+import { t } from '../core/i18n';
 import { isSafeUrl } from '../core/sanitize';
 
 /**
@@ -71,14 +72,14 @@ function blockToHtml(block: ContentBlock, o: ExportOptions): string {
         .map((c) => `<li><a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.title ?? c.url)}</a></li>`)
         .join('')}</ol>`;
     case 'artifact':
-      return `<div class="artifact"><strong>Artifact${block.title ? ': ' + escapeHtml(block.title) : ''}</strong>${blocksToHtml(block.blocks, o)}</div>`;
+      return `<div class="artifact"><strong>${escapeHtml(t('blockArtifact'))}${block.title ? ': ' + escapeHtml(block.title) : ''}</strong>${blocksToHtml(block.blocks, o)}</div>`;
     case 'tool_call':
-      return o.includeToolOutput ? `<pre><code>Tool: ${escapeHtml(block.name ?? '')}\n${escapeHtml(block.input ?? '')}</code></pre>` : '';
+      return o.includeToolOutput ? `<pre><code>${escapeHtml(t('blockTool'))}: ${escapeHtml(block.name ?? '')}\n${escapeHtml(block.input ?? '')}</code></pre>` : '';
     case 'tool_result':
       return o.includeToolOutput ? blocksToHtml(block.blocks, o) : '';
     case 'reasoning':
       return o.includeReasoning
-        ? `<details open><summary>${escapeHtml(block.label ?? 'Reasoning')}</summary>${blocksToHtml(block.blocks, o)}</details>`
+        ? `<details open><summary>${escapeHtml(block.label ?? t('reasoning'))}</summary>${blocksToHtml(block.blocks, o)}</details>`
         : '';
     case 'divider':
       return '<hr>';

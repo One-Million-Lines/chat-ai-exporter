@@ -1,0 +1,680 @@
+{
+  "extNameUniversal": {
+    "message": "SaveAIChat – ChatGPT、Claude 和 Gemini 的 AI 聊天导出器"
+  },
+  "extShortNameUniversal": {
+    "message": "SaveAIChat"
+  },
+  "extDescUniversal": {
+    "message": "将 AI 聊天导出为本地 PDF、Word、Markdown、HTML、JSON 或 ZIP。私密完整，无需账号或服务器。"
+  },
+  "actionTitleUniversal": {
+    "message": "SaveAIChat — 导出此聊天"
+  },
+  "extNameChatgpt": {
+    "message": "SaveAIChat 的 ChatGPT 导出器"
+  },
+  "extShortNameChatgpt": {
+    "message": "ChatGPT 导出器"
+  },
+  "extDescChatgpt": {
+    "message": "将 ChatGPT 对话导出为本地 PDF、Word、Markdown、HTML、JSON 或 ZIP。私密完整，无需账号或服务器。"
+  },
+  "actionTitleChatgpt": {
+    "message": "ChatGPT 导出器 — 导出此聊天"
+  },
+  "extNameClaude": {
+    "message": "SaveAIChat 的 Claude 导出器"
+  },
+  "extShortNameClaude": {
+    "message": "Claude 导出器"
+  },
+  "extDescClaude": {
+    "message": "将 Claude 对话和工件导出为本地 PDF、Word、Markdown、HTML、JSON 或 ZIP。私密完整，无需账号或服务器。"
+  },
+  "actionTitleClaude": {
+    "message": "Claude 导出器 — 导出此聊天"
+  },
+  "extNameGemini": {
+    "message": "SaveAIChat 的 Gemini 导出器"
+  },
+  "extShortNameGemini": {
+    "message": "Gemini 导出器"
+  },
+  "extDescGemini": {
+    "message": "将 Google Gemini 对话导出为本地 PDF、Word、Markdown、HTML、JSON 或 ZIP。私密完整，无需账号或服务器。"
+  },
+  "actionTitleGemini": {
+    "message": "Gemini 导出器 — 导出此聊天"
+  },
+  "cmdOpenExportPanel": {
+    "message": "打开导出面板"
+  },
+  "brandSubtitle": {
+    "message": "AI 聊天导出器"
+  },
+  "rescanPage": {
+    "message": "重新扫描此页面"
+  },
+  "noSupportedChatDetected": {
+    "message": "未检测到支持的 AI 聊天"
+  },
+  "detectingConversation": {
+    "message": "正在检测对话…"
+  },
+  "emptyOpenConversation": {
+    "message": "在 ChatGPT、Claude 或 Gemini 中打开一个对话，然后重新打开此面板。"
+  },
+  "emptyReloadChatTab": {
+    "message": "如果刚安装此扩展，请重新加载聊天标签页一次，以便导出器附加。"
+  },
+  "conversationFallback": {
+    "message": "对话"
+  },
+  "messagesDetected": {
+    "message": "检测到 $1 条消息"
+  },
+  "readingConversation": {
+    "message": "正在读取对话…"
+  },
+  "assetSummaryImages": {
+    "message": "已捕获 $1 张图片"
+  },
+  "assetSummaryFiles": {
+    "message": "已捕获 $1 个文件"
+  },
+  "assetSummaryImagesFiles": {
+    "message": "$1 张图片 · 已捕获 $2 个文件"
+  },
+  "assetSummaryMissing": {
+    "message": "$1 个保留为链接"
+  },
+  "loading": {
+    "message": "正在加载…"
+  },
+  "loadFullChat": {
+    "message": "加载完整聊天"
+  },
+  "fullConversationLoaded": {
+    "message": "完整对话已加载 — 检测到 $1 条消息。"
+  },
+  "couldNotConfirmCompleteness": {
+    "message": "无法确认是否完整。"
+  },
+  "partialScanWarning": {
+    "message": "扫描停止时消息数仍在变化。导出可能不完整。"
+  },
+  "extractionFailed": {
+    "message": "提取失败。"
+  },
+  "scanFailed": {
+    "message": "扫描失败。"
+  },
+  "exportFailed": {
+    "message": "导出失败。"
+  },
+  "whatToExport": {
+    "message": "要导出的内容"
+  },
+  "selectionEverything": {
+    "message": "全部"
+  },
+  "selectionAiOnly": {
+    "message": "仅 AI"
+  },
+  "selectionYouOnly": {
+    "message": "仅你"
+  },
+  "selectionPick": {
+    "message": "选择…"
+  },
+  "selectedMessagesWillExport": {
+    "message": "将导出 $1 条消息"
+  },
+  "format": {
+    "message": "格式"
+  },
+  "optionsAppearance": {
+    "message": "选项和外观"
+  },
+  "theme": {
+    "message": "主题"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "themeMinimal": {
+    "message": "极简"
+  },
+  "themeBusiness": {
+    "message": "商务"
+  },
+  "pageSize": {
+    "message": "页面大小"
+  },
+  "orientation": {
+    "message": "方向"
+  },
+  "portrait": {
+    "message": "纵向"
+  },
+  "landscape": {
+    "message": "横向"
+  },
+  "fontScale": {
+    "message": "字体缩放"
+  },
+  "filename": {
+    "message": "文件名"
+  },
+  "assets": {
+    "message": "资源"
+  },
+  "assetHandlingEmbed": {
+    "message": "嵌入 / 打包到文件夹"
+  },
+  "assetHandlingDownload": {
+    "message": "全部保存到文件夹并链接"
+  },
+  "assetHandlingUrlOnly": {
+    "message": "仅通过链接引用"
+  },
+  "roles": {
+    "message": "角色"
+  },
+  "timestamps": {
+    "message": "时间戳"
+  },
+  "modelLabels": {
+    "message": "模型标签"
+  },
+  "images": {
+    "message": "图片"
+  },
+  "citations": {
+    "message": "引用"
+  },
+  "reasoning": {
+    "message": "推理"
+  },
+  "toolOutput": {
+    "message": "工具输出"
+  },
+  "titlePage": {
+    "message": "标题页"
+  },
+  "sourceUrl": {
+    "message": "来源 URL"
+  },
+  "tableOfContents": {
+    "message": "目录"
+  },
+  "pageBreakPerTurn": {
+    "message": "每轮分页"
+  },
+  "redactLocally": {
+    "message": "本地遮盖"
+  },
+  "emails": {
+    "message": "电子邮件"
+  },
+  "phones": {
+    "message": "电话号码"
+  },
+  "secretsKeys": {
+    "message": "密钥/凭据"
+  },
+  "savePreset": {
+    "message": "保存预设"
+  },
+  "presetNamePrompt": {
+    "message": "预设名称？"
+  },
+  "rendering": {
+    "message": "正在渲染…"
+  },
+  "preview": {
+    "message": "预览"
+  },
+  "exporting": {
+    "message": "正在导出…"
+  },
+  "exportFormat": {
+    "message": "导出 $1"
+  },
+  "savedLocally": {
+    "message": "✓ 已本地保存"
+  },
+  "receiptSummary": {
+    "message": "$1 · $2 条消息 · $3 个嵌入资源"
+  },
+  "receiptSummaryWarnings": {
+    "message": "$1 · $2 条消息 · $3 个嵌入资源 · $4 个警告"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "exportPreviewTitle": {
+    "message": "导出预览"
+  },
+  "aboutProduct": {
+    "message": "关于 $1"
+  },
+  "aboutText": {
+    "message": "$1 免费且开源。可在 GitHub 浏览代码、报告问题或贡献。"
+  },
+  "omlText": {
+    "message": "One Million Lines 项目的一部分 — 试用我们所有免费开源工具。"
+  },
+  "openSource": {
+    "message": "开源"
+  },
+  "feedback": {
+    "message": "反馈"
+  },
+  "footerPrivacy": {
+    "message": "100% 本地 · 无需账号 · 无服务器"
+  },
+  "sendFeedback": {
+    "message": "发送反馈"
+  },
+  "helpImprove": {
+    "message": "帮助改进 SaveAIChat"
+  },
+  "thanksFeedbackSent": {
+    "message": "谢谢 — 你的反馈已发送。"
+  },
+  "feedbackType": {
+    "message": "反馈类型"
+  },
+  "bugReport": {
+    "message": "错误报告"
+  },
+  "suggestion": {
+    "message": "建议"
+  },
+  "praise": {
+    "message": "表扬"
+  },
+  "other": {
+    "message": "其他"
+  },
+  "description": {
+    "message": "描述"
+  },
+  "describeFeedbackPlaceholder": {
+    "message": "描述你的反馈…"
+  },
+  "leaveThisEmpty": {
+    "message": "请留空"
+  },
+  "done": {
+    "message": "完成"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "sending": {
+    "message": "正在发送…"
+  },
+  "pleaseDescribeFeedback": {
+    "message": "请描述你的反馈。"
+  },
+  "couldNotSendFeedback": {
+    "message": "无法发送反馈。请重试。"
+  },
+  "all": {
+    "message": "全部"
+  },
+  "none": {
+    "message": "无"
+  },
+  "invert": {
+    "message": "反选"
+  },
+  "formatPdfDescription": {
+    "message": "可搜索、可打印的文档"
+  },
+  "formatPdfAssetNote": {
+    "message": "图片会嵌入；其他文件（如 .xlsx、.zip）和代码会保存到资源文件夹，并以 .zip 提供。"
+  },
+  "formatDocxLabel": {
+    "message": "Word (DOCX)"
+  },
+  "formatDocxDescription": {
+    "message": "可编辑文档"
+  },
+  "formatDocxAssetNote": {
+    "message": "图片会嵌入；其他文件和代码会保存到资源文件夹，并以 .zip 提供。"
+  },
+  "formatMarkdownDescription": {
+    "message": "便携，适合个人知识管理"
+  },
+  "formatMarkdownAssetNote": {
+    "message": "图片、文件和代码会保存到资源文件夹并链接（以 .zip 提供）。"
+  },
+  "formatHtmlDescription": {
+    "message": "自包含网页"
+  },
+  "formatHtmlAssetNote": {
+    "message": "图片内联嵌入；其他文件和代码会保存到资源文件夹（以 .zip 提供）。"
+  },
+  "formatTxtLabel": {
+    "message": "纯文本"
+  },
+  "formatTxtDescription": {
+    "message": "通用副本"
+  },
+  "formatTxtAssetNote": {
+    "message": "纯文本不能包含图片或文件 — 它们会在末尾列为链接。请使用 PDF、HTML、Markdown、DOCX 或 ZIP 来包含它们。"
+  },
+  "formatJsonDescription": {
+    "message": "结构化备份"
+  },
+  "formatJsonAssetNote": {
+    "message": "捕获的图片和文件会作为数据嵌入 JSON。"
+  },
+  "formatCsvDescription": {
+    "message": "每条消息一行"
+  },
+  "formatCsvAssetNote": {
+    "message": "CSV 不能包含图片或文件 — 只能以链接引用。请使用 PDF、HTML、Markdown、DOCX 或 ZIP 来包含它们。"
+  },
+  "formatPngLabel": {
+    "message": "图片 (PNG)"
+  },
+  "formatPngDescription": {
+    "message": "快速可视化分享"
+  },
+  "formatPngAssetNote": {
+    "message": "内联图片会绘制到图像中；单独文件无法包含。"
+  },
+  "formatZipLabel": {
+    "message": "ZIP 压缩包"
+  },
+  "formatZipDescription": {
+    "message": "全部内容 + 资源"
+  },
+  "formatZipAssetNote": {
+    "message": "包含 Markdown、HTML、JSON，以及所有图片、文件和代码片段。"
+  },
+  "metaModel": {
+    "message": "模型"
+  },
+  "metaSource": {
+    "message": "来源"
+  },
+  "metaExported": {
+    "message": "已导出"
+  },
+  "metaCreated": {
+    "message": "创建时间"
+  },
+  "defaultDocumentTitle": {
+    "message": "AI 对话"
+  },
+  "blockImage": {
+    "message": "图片"
+  },
+  "blockFile": {
+    "message": "文件"
+  },
+  "blockArtifact": {
+    "message": "工件"
+  },
+  "blockTool": {
+    "message": "工具"
+  },
+  "thinking": {
+    "message": "正在思考"
+  },
+  "pdfContents": {
+    "message": "目录"
+  },
+  "exportedUsingOml": {
+    "message": "使用 One Million Lines SaveAIChat 导出"
+  },
+  "htmlFooter": {
+    "message": "使用 $1 SaveAIChat 导出"
+  },
+  "filesAndImagesTitle": {
+    "message": "文件和图片"
+  },
+  "plainTextCannotEmbed": {
+    "message": "纯文本无法嵌入文件 — 请导出为 ZIP、PDF、HTML 或 Markdown 以包含它们。"
+  },
+  "capturedLocallyUseAnotherFormat": {
+    "message": "已本地捕获 — 使用其他格式保存字节数据"
+  },
+  "zipReadmeTitle": {
+    "message": "SaveAIChat 导出归档"
+  },
+  "bundleReadmeTitle": {
+    "message": "SaveAIChat 导出"
+  },
+  "mainDocument": {
+    "message": "主文档：$1"
+  },
+  "archiveKeepsTogetherLine1": {
+    "message": "此归档将对话与 AI 生成的所有内容"
+  },
+  "archiveKeepsTogetherLine2": {
+    "message": "保存在一起。打开主文档；链接文件位于资源文件夹。"
+  },
+  "generatedLocally": {
+    "message": "在你的浏览器中本地生成。没有数据离开你的设备。"
+  },
+  "archiveTitle": {
+    "message": "标题：   $1"
+  },
+  "archiveProvider": {
+    "message": "提供方：$1"
+  },
+  "archiveSource": {
+    "message": "来源：   $1"
+  },
+  "archiveExported": {
+    "message": "导出：   $1"
+  },
+  "archiveMessages": {
+    "message": "消息数： $1"
+  },
+  "archiveContents": {
+    "message": "内容："
+  },
+  "archiveMd": {
+    "message": "conversation.md    可读的 Markdown 副本"
+  },
+  "archiveHtml": {
+    "message": "conversation.html  自包含 HTML 副本"
+  },
+  "archiveJson": {
+    "message": "conversation.json  规范结构化数据（架构 $1）"
+  },
+  "archiveImages": {
+    "message": "assets/images/     $1 张嵌入图片"
+  },
+  "archiveFiles": {
+    "message": "assets/files/      $1 个已下载文件（电子表格、PDF 等）"
+  },
+  "archiveCode": {
+    "message": "assets/code/       $1 个代码片段（源文件）"
+  },
+  "archiveManifest": {
+    "message": "manifest.json      含 SHA-256 校验和的文件列表"
+  },
+  "bundleImages": {
+    "message": "assets/images/  $1 张图片"
+  },
+  "bundleFiles": {
+    "message": "assets/files/   $1 个附件"
+  },
+  "bundleCode": {
+    "message": "assets/code/    $1 个代码片段"
+  },
+  "roleYou": {
+    "message": "你"
+  },
+  "roleSystem": {
+    "message": "系统"
+  },
+  "roleTool": {
+    "message": "工具"
+  },
+  "roleMessage": {
+    "message": "消息"
+  },
+  "providerGeneric": {
+    "message": "AI 聊天"
+  },
+  "warningNoMessages": {
+    "message": "$1：未检测到消息。页面布局可能已更改。"
+  },
+  "warningImageKeptLink": {
+    "message": "无法在本地捕获一张图片，已保留为链接。"
+  },
+  "warningFileKeptLink": {
+    "message": "文件“$1”无法在本地下载，已保留为链接。"
+  },
+  "contentExportTitle": {
+    "message": "导出此聊天 (SaveAIChat)"
+  },
+  "contentExportAria": {
+    "message": "使用 SaveAIChat 导出此聊天"
+  },
+  "contentExportButton": {
+    "message": "导出"
+  },
+  "unknownRequest": {
+    "message": "未知请求"
+  },
+  "noActiveTab": {
+    "message": "没有活动标签页。"
+  },
+  "unexpectedResponse": {
+    "message": "意外响应。"
+  },
+  "unsupportedOrReload": {
+    "message": "此页面不是支持的 AI 聊天，或安装后需要重新加载。"
+  },
+  "couldNotScanConversation": {
+    "message": "无法扫描对话。"
+  },
+  "contextMenuExportSelected": {
+    "message": "导出选中的 AI 消息"
+  },
+  "pageSizeA4": {
+    "message": "A4"
+  },
+  "pageSizeLetter": {
+    "message": "Letter"
+  },
+  "pageSizeLegal": {
+    "message": "Legal"
+  },
+  "tableColumn": {
+    "message": "第 $1 列"
+  },
+  "csvIndex": {
+    "message": "索引"
+  },
+  "csvRole": {
+    "message": "角色"
+  },
+  "csvAuthor": {
+    "message": "作者"
+  },
+  "csvModel": {
+    "message": "模型"
+  },
+  "csvCreatedAt": {
+    "message": "创建时间"
+  },
+  "csvText": {
+    "message": "文本"
+  },
+  "csvBlocksJson": {
+    "message": "块_json"
+  },
+  "redacted": {
+    "message": "[已遮盖]"
+  },
+  "defaultImageName": {
+    "message": "图片-$1"
+  },
+  "defaultFileName": {
+    "message": "文件-$1"
+  },
+  "unsupportedFormat": {
+    "message": "不支持的格式：$1"
+  },
+  "pngEncodingFailed": {
+    "message": "PNG 编码失败"
+  },
+  "readFailed": {
+    "message": "读取失败"
+  },
+  "optionsTitle": {
+    "message": "SaveAIChat — 设置与帮助"
+  },
+  "optionsIntro": {
+    "message": "将 AI 对话导出为整洁的本地文件 — 私密、完整且格式精美。一切都在浏览器中运行。无需账号、无需服务器、不会上传任何内容。"
+  },
+  "optionsHowToUse": {
+    "message": "使用方法"
+  },
+  "optionsUseOpenConversation": {
+    "message": "在受支持的 AI 网站中打开一个对话。"
+  },
+  "optionsUseClickExport": {
+    "message": "点击页面角落的“导出”按钮、工具栏图标，或按 Alt/Option + Shift + E。"
+  },
+  "optionsUsePickExport": {
+    "message": "选择要导出的内容和格式，预览后本地导出。"
+  },
+  "optionsSupportedProviders": {
+    "message": "支持的提供方"
+  },
+  "optionsDegradedNote": {
+    "message": "* 尽力支持的适配器；在布局稳定前，面板中会标记为“降级”。"
+  },
+  "optionsFormatsHeading": {
+    "message": "格式"
+  },
+  "optionsFormatsText": {
+    "message": "PDF · DOCX · Markdown · HTML · TXT · JSON · CSV · PNG · ZIP — 全部本地生成。"
+  },
+  "optionsPrivacyHeading": {
+    "message": "隐私"
+  },
+  "optionsPrivacyLocal": {
+    "message": "对话提取和所有文件渲染都在设备上运行。"
+  },
+  "optionsPrivacyNoServer": {
+    "message": "不会将聊天文本、提示、回复、图片、URL 或标题发送到任何服务器。"
+  },
+  "optionsPrivacyStorage": {
+    "message": "仅使用本地浏览器存储保存你的设置和预设。"
+  },
+  "optionsPrivacyPermissions": {
+    "message": "权限仅限于你使用的 AI 网站和本地下载。"
+  },
+  "optionsOpenSourceHeading": {
+    "message": "开源"
+  },
+  "optionsOpenSourceText": {
+    "message": "SaveAIChat 是开源项目，也是 onemillionlines.com 的一部分。欢迎贡献和修复适配器。"
+  },
+  "compatSupported": {
+    "message": "支持"
+  },
+  "compatDegraded": {
+    "message": "降级"
+  },
+  "compatUnavailable": {
+    "message": "不可用"
+  }
+}

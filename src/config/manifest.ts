@@ -36,18 +36,20 @@ export function buildManifest(
 
   const permissions = ['storage', 'downloads', 'scripting', 'activeTab', 'contextMenus', 'tabs'];
   if (!isFirefox) permissions.push('sidePanel');
+  const messages = manifestMessageKeys(product.productId);
 
   const manifest: Record<string, unknown> = {
     manifest_version: 3,
-    name: product.productName,
-    short_name: product.shortName,
+    default_locale: 'en',
+    name: `__MSG_${messages.name}__`,
+    short_name: `__MSG_${messages.shortName}__`,
     version: RELEASE_VERSION,
-    description: trimDescription(product.description, 132),
+    description: `__MSG_${messages.description}__`,
     icons,
     permissions,
     host_permissions: matchesFor(product.adapters),
     action: {
-      default_title: `${product.shortName} — export this chat`,
+      default_title: `__MSG_${messages.actionTitle}__`,
       default_icon: icons,
     },
     content_scripts: [
@@ -71,13 +73,13 @@ export function buildManifest(
     manifest.background = { scripts: ['service-worker.js'] };
     manifest.sidebar_action = {
       default_panel: 'sidepanel/index.html',
-      default_title: product.shortName,
+      default_title: `__MSG_${messages.shortName}__`,
       default_icon: icons,
     };
     manifest.commands = {
       _execute_sidebar_action: {
         suggested_key: { default: 'Alt+Shift+E' },
-        description: 'Open the export panel',
+        description: '__MSG_cmdOpenExportPanel__',
       },
     };
     manifest.browser_specific_settings = {
@@ -90,7 +92,7 @@ export function buildManifest(
     manifest.commands = {
       _execute_action: {
         suggested_key: { default: 'Alt+Shift+E' },
-        description: 'Open the export panel',
+        description: '__MSG_cmdOpenExportPanel__',
       },
     };
   }
@@ -98,12 +100,24 @@ export function buildManifest(
   return manifest;
 }
 
-/** Chrome caps the manifest description at 132 chars; trim on a word boundary. */
-function trimDescription(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max);
-  const lastSpace = cut.lastIndexOf(' ');
-  return (lastSpace > max - 24 ? cut.slice(0, lastSpace) : cut).replace(/[\s—–-]+$/, '') + '…';
+function manifestMessageKeys(productId: ProductConfig['productId']): {
+  name: string;
+  shortName: string;
+  description: string;
+  actionTitle: string;
+} {
+  const suffix = {
+    universal: 'Universal',
+    chatgpt: 'Chatgpt',
+    claude: 'Claude',
+    gemini: 'Gemini',
+  }[productId];
+  return {
+    name: `extName${suffix}`,
+    shortName: `extShortName${suffix}`,
+    description: `extDesc${suffix}`,
+    actionTitle: `actionTitle${suffix}`,
+  };
 }
 
 export function manifestReport(

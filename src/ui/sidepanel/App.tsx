@@ -19,6 +19,7 @@ import { blockToPlain } from '../../exporters/types';
 import { loadOptions, loadPresets, savePresets, saveOptions, type Preset } from '../../core/storage';
 import { download, sha256Hex } from '../download';
 import { ensureComplete, extract, getStatus } from '../tab-client';
+import { t } from '../../core/i18n';
 
 interface Receipt {
   filename: string;
@@ -32,7 +33,7 @@ interface Receipt {
 type Busy = null | 'detecting' | 'scanning' | 'extracting' | 'previewing' | 'exporting';
 type FeedbackType = 'bug' | 'suggestion' | 'praise' | 'other';
 const FEEDBACK_API_URL = 'https://api.onemillionlines.com/api/extension-feedback';
-const FEEDBACK_VERSION = '0.3.1';
+const FEEDBACK_VERSION = typeof __VERSION__ !== 'undefined' ? __VERSION__ : '0.4.0';
 
 export function App() {
   const [status, setStatus] = useState<ProviderStatus | null>(null);
@@ -48,8 +49,13 @@ export function App() {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [presets, setPresets] = useState<Preset[]>([]);
 
-  const productShort = typeof __PRODUCT_SHORT__ !== 'undefined' ? __PRODUCT_SHORT__ : 'SaveAIChat';
-  const version = typeof __VERSION__ !== 'undefined' ? __VERSION__ : '0.3.0';
+  const productId = typeof __PRODUCT_ID__ !== 'undefined' ? __PRODUCT_ID__ : 'universal';
+  const productShort = productShortName(productId);
+  const version = typeof __VERSION__ !== 'undefined' ? __VERSION__ : '0.4.0';
+
+  useEffect(() => {
+    document.title = productShort;
+  }, [productShort]);
 
   const set = useCallback(<K extends keyof ExportOptions>(key: K, value: ExportOptions[K]) => {
     setOptions((o) => {
@@ -135,7 +141,7 @@ export function App() {
         setError(d.warnings.find((w) => w.level === 'error')!.message);
       }
     } catch (e: any) {
-      setError(e?.message ?? 'Extraction failed.');
+      setError(e?.message ?? t('extractionFailed'));
       setData(null);
     } finally {
       setBusy(null);
@@ -150,12 +156,12 @@ export function App() {
       const res = await ensureComplete(tabId);
       setCompleteNote(
         res.complete
-          ? `Full conversation loaded — ${res.loadedMessages} messages detected.`
-          : res.note ?? 'Could not confirm completeness.',
+          ? t('fullConversationLoaded', String(res.loadedMessages))
+          : res.note ?? t('couldNotConfirmCompleteness'),
       );
       await doExtract(tabId, options);
     } catch (e: any) {
-      setError(e?.message ?? 'Scan failed.');
+      setError(e?.message ?? t('scanFailed'));
       setBusy(null);
     }
   }, [tabId, options, doExtract]);
@@ -211,14 +217,14 @@ export function App() {
         warnings: prepared.warnings.length,
       });
     } catch (e: any) {
-      setError(e?.message ?? 'Export failed.');
+      setError(e?.message ?? t('exportFailed'));
     } finally {
       setBusy(null);
     }
   }, [data, effectiveOptions]);
 
   const onSavePreset = useCallback(async () => {
-    const name = prompt('Preset name?');
+    const name = prompt(t('presetNamePrompt'));
     if (!name) return;
     const next = [...presets.filter((p) => p.name !== name), { name, options }];
     setPresets(next);
@@ -241,10 +247,10 @@ export function App() {
           <Logo />
           <div>
             <div class="brand-name">{productShort}</div>
-            <div class="brand-sub">AI Chat Exporter</div>
+            <div class="brand-sub">{t('brandSubtitle')}</div>
           </div>
         </div>
-        <button class="icon-btn" title="Re-scan this page" onClick={() => refresh()} disabled={!!busy}>
+        <button class="icon-btn" title={t('rescanPage')} onClick={() => refresh()} disabled={!!busy}>
           ⟳
         </button>
       </header>
@@ -254,23 +260,23 @@ export function App() {
           <span class="dot" />
           {status.detected ? (
             <span>
-              {status.providerLabel} · {compat}
+              {status.providerLabel} · {compatibilityLabel(compat)}
             </span>
           ) : (
-            <span>No supported AI chat detected</span>
+            <span>{t('noSupportedChatDetected')}</span>
           )}
         </div>
       )}
 
-      {busy === 'detecting' && <div class="hint">Detecting conversation…</div>}
+      {busy === 'detecting' && <div class="hint">{t('detectingConversation')}</div>}
 
       {error && <div class="alert">{error}</div>}
 
       {!status?.detected && busy !== 'detecting' && (
         <div class="empty">
-          <p>Open a conversation on ChatGPT, Claude or Gemini, then reopen this panel.</p>
+          <p>{t('emptyOpenConversation')}</p>
           <p class="muted">
-            If you just installed the extension, reload the chat tab once so the exporter can attach.
+            {t('emptyReloadChatTab')}
           </p>
         </div>
       )}
@@ -280,37 +286,33 @@ export function App() {
           <section class="card">
             <div class="row between">
               <div>
-                <div class="title-txt">{status.title || 'Conversation'}</div>
+                <div class="title-txt">{status.title || t('conversationFallback')}</div>
                 <div class="muted small">
-                  {data ? `${data.messages.length} messages detected` : 'Reading conversation…'}
+                  {data ? t('messagesDetected', String(data.messages.length)) : t('readingConversation')}
                 </div>
                 {data && (assetCounts.images > 0 || assetCounts.files > 0) && (
                   <div class="muted small">
-                    {assetCounts.images > 0 && `${assetCounts.images} image${assetCounts.images > 1 ? 's' : ''}`}
-                    {assetCounts.images > 0 && assetCounts.files > 0 && ' · '}
-                    {assetCounts.files > 0 && `${assetCounts.files} file${assetCounts.files > 1 ? 's' : ''}`}
-                    {' captured'}
-                    {assetCounts.missing > 0 && ` · ${assetCounts.missing} kept as link`}
+                    {assetSummary(assetCounts)}
                   </div>
                 )}
               </div>
               <button class="ghost" onClick={onLoadFull} disabled={busy === 'scanning'}>
-                {busy === 'scanning' ? 'Loading…' : 'Load full chat'}
+                {busy === 'scanning' ? t('loading') : t('loadFullChat')}
               </button>
             </div>
             {completeNote && <div class="note">{completeNote}</div>}
           </section>
 
           <section class="card">
-            <label class="lbl">What to export</label>
+            <label class="lbl">{t('whatToExport')}</label>
             <Segmented
               value={options.selectionMode}
               onChange={(v) => set('selectionMode', v as SelectionMode)}
               options={[
-                ['all', 'Everything'],
-                ['assistant-only', 'AI only'],
-                ['user-only', 'You only'],
-                ['selected', 'Pick…'],
+                ['all', t('selectionEverything')],
+                ['assistant-only', t('selectionAiOnly')],
+                ['user-only', t('selectionYouOnly')],
+                ['selected', t('selectionPick')],
               ]}
             />
             {options.selectionMode === 'selected' && data && (
@@ -331,11 +333,11 @@ export function App() {
                 }
               />
             )}
-            <div class="muted small">{selectedCount} messages will be exported</div>
+            <div class="muted small">{t('selectedMessagesWillExport', String(selectedCount))}</div>
           </section>
 
           <section class="card">
-            <label class="lbl">Format</label>
+            <label class="lbl">{t('format')}</label>
             <div class="formats">
               {FORMATS.map((f) => (
                 <button
@@ -353,32 +355,32 @@ export function App() {
 
           <section class="card">
             <button class="link" onClick={() => setShowAdvanced((v) => !v)}>
-              {showAdvanced ? '▾' : '▸'} Options & appearance
+              {showAdvanced ? '▾' : '▸'} {t('optionsAppearance')}
             </button>
             {showAdvanced && (
               <div class="adv">
-                <Field label="Theme">
+                <Field label={t('theme')}>
                   <select value={options.theme} onChange={(e) => set('theme', (e.target as HTMLSelectElement).value as ThemeName)}>
-                    <option value="light">Light</option>
-                    <option value="dark">Dark</option>
-                    <option value="minimal">Minimal</option>
-                    <option value="business">Business</option>
+                    <option value="light">{t('themeLight')}</option>
+                    <option value="dark">{t('themeDark')}</option>
+                    <option value="minimal">{t('themeMinimal')}</option>
+                    <option value="business">{t('themeBusiness')}</option>
                   </select>
                 </Field>
-                <Field label="Page size">
+                <Field label={t('pageSize')}>
                   <select value={options.pageSize} onChange={(e) => set('pageSize', (e.target as HTMLSelectElement).value as any)}>
-                    <option>A4</option>
-                    <option>Letter</option>
-                    <option>Legal</option>
+                    <option value="A4">{t('pageSizeA4')}</option>
+                    <option value="Letter">{t('pageSizeLetter')}</option>
+                    <option value="Legal">{t('pageSizeLegal')}</option>
                   </select>
                 </Field>
-                <Field label="Orientation">
+                <Field label={t('orientation')}>
                   <select value={options.orientation} onChange={(e) => set('orientation', (e.target as HTMLSelectElement).value as any)}>
-                    <option value="portrait">Portrait</option>
-                    <option value="landscape">Landscape</option>
+                    <option value="portrait">{t('portrait')}</option>
+                    <option value="landscape">{t('landscape')}</option>
                   </select>
                 </Field>
-                <Field label="Font scale">
+                <Field label={t('fontScale')}>
                   <input
                     type="range"
                     min="0.8"
@@ -388,35 +390,35 @@ export function App() {
                     onInput={(e) => set('fontScale', Number((e.target as HTMLInputElement).value))}
                   />
                 </Field>
-                <Field label="Filename">
+                <Field label={t('filename')}>
                   <input
                     type="text"
                     value={options.filenameTemplate}
                     onInput={(e) => set('filenameTemplate', (e.target as HTMLInputElement).value)}
                   />
                 </Field>
-                <Field label="Assets">
+                <Field label={t('assets')}>
                   <select value={options.assetHandling} onChange={(e) => set('assetHandling', (e.target as HTMLSelectElement).value as any)}>
-                    <option value="embed">Embed / bundle in a folder</option>
-                    <option value="download">Save all to a folder & link</option>
-                    <option value="url-only">Reference by link only</option>
+                    <option value="embed">{t('assetHandlingEmbed')}</option>
+                    <option value="download">{t('assetHandlingDownload')}</option>
+                    <option value="url-only">{t('assetHandlingUrlOnly')}</option>
                   </select>
                 </Field>
 
                 <div class="toggles">
                   {(
                     [
-                      ['includeRoles', 'Roles'],
-                      ['includeTimestamps', 'Timestamps'],
-                      ['includeModelLabels', 'Model labels'],
-                      ['includeImages', 'Images'],
-                      ['includeCitations', 'Citations'],
-                      ['includeReasoning', 'Reasoning'],
-                      ['includeToolOutput', 'Tool output'],
-                      ['includeTitlePage', 'Title page'],
-                      ['includeSourceUrl', 'Source URL'],
-                      ['tableOfContents', 'Table of contents'],
-                      ['pageBreakPerTurn', 'Page break/turn'],
+                      ['includeRoles', t('roles')],
+                      ['includeTimestamps', t('timestamps')],
+                      ['includeModelLabels', t('modelLabels')],
+                      ['includeImages', t('images')],
+                      ['includeCitations', t('citations')],
+                      ['includeReasoning', t('reasoning')],
+                      ['includeToolOutput', t('toolOutput')],
+                      ['includeTitlePage', t('titlePage')],
+                      ['includeSourceUrl', t('sourceUrl')],
+                      ['tableOfContents', t('tableOfContents')],
+                      ['pageBreakPerTurn', t('pageBreakPerTurn')],
                     ] as [keyof ExportOptions, string][]
                   ).map(([key, label]) => (
                     <Toggle
@@ -428,15 +430,15 @@ export function App() {
                   ))}
                 </div>
 
-                <label class="lbl">Redact locally</label>
+                <label class="lbl">{t('redactLocally')}</label>
                 <div class="toggles">
-                  <Toggle label="Emails" checked={options.redaction.emails} onChange={(v) => setRedact('emails', v)} />
-                  <Toggle label="Phones" checked={options.redaction.phones} onChange={(v) => setRedact('phones', v)} />
-                  <Toggle label="Secrets/keys" checked={options.redaction.secrets} onChange={(v) => setRedact('secrets', v)} />
+                  <Toggle label={t('emails')} checked={options.redaction.emails} onChange={(v) => setRedact('emails', v)} />
+                  <Toggle label={t('phones')} checked={options.redaction.phones} onChange={(v) => setRedact('phones', v)} />
+                  <Toggle label={t('secretsKeys')} checked={options.redaction.secrets} onChange={(v) => setRedact('secrets', v)} />
                 </div>
 
                 <div class="row gap">
-                  <button class="ghost sm" onClick={onSavePreset}>Save preset</button>
+                  <button class="ghost sm" onClick={onSavePreset}>{t('savePreset')}</button>
                   {presets.map((p) => (
                     <button key={p.name} class="ghost sm" onClick={() => applyPreset(p)}>{p.name}</button>
                   ))}
@@ -447,20 +449,21 @@ export function App() {
 
           <div class="actions">
             <button class="ghost" onClick={onPreview} disabled={!data || !!busy}>
-              {busy === 'previewing' ? 'Rendering…' : 'Preview'}
+              {busy === 'previewing' ? t('rendering') : t('preview')}
             </button>
             <button class="primary" onClick={onExport} disabled={!data || selectedCount === 0 || !!busy}>
-              {busy === 'exporting' ? 'Exporting…' : `Export ${formatLabel(options.format)}`}
+              {busy === 'exporting' ? t('exporting') : t('exportFormat', formatLabel(options.format))}
             </button>
           </div>
 
           {receipt && (
             <section class="card receipt">
-              <div class="ok">✓ Saved locally</div>
+              <div class="ok">{t('savedLocally')}</div>
               <div class="mono small">{receipt.filename}</div>
               <div class="muted small">
-                {formatBytes(receipt.size)} · {receipt.included} messages · {receipt.assets} embedded assets
-                {receipt.warnings ? ` · ${receipt.warnings} warnings` : ''}
+                {receipt.warnings
+                  ? t('receiptSummaryWarnings', [formatBytes(receipt.size), String(receipt.included), String(receipt.assets), String(receipt.warnings)])
+                  : t('receiptSummary', [formatBytes(receipt.size), String(receipt.included), String(receipt.assets)])}
               </div>
               {receipt.sha256 && <div class="mono tiny muted">sha256 {receipt.sha256.slice(0, 24)}…</div>}
             </section>
@@ -469,10 +472,10 @@ export function App() {
           {previewHtml && (
             <section class="card">
               <div class="row between">
-                <label class="lbl">Preview</label>
-                <button class="link" onClick={() => setPreviewHtml(null)}>close</button>
+                <label class="lbl">{t('preview')}</label>
+                <button class="link" onClick={() => setPreviewHtml(null)}>{t('close')}</button>
               </div>
-              <iframe class="preview" sandbox="" srcdoc={previewHtml} title="Export preview" />
+              <iframe class="preview" sandbox="" srcdoc={previewHtml} title={t('exportPreviewTitle')} />
             </section>
           )}
         </>
@@ -480,14 +483,14 @@ export function App() {
 
       <section class="card about">
         <div class="row between">
-          <div class="brand-name">About {productShort}</div>
+          <div class="brand-name">{t('aboutProduct', productShort)}</div>
           <span class="muted tiny">v{version}</span>
         </div>
         <p class="muted small about-txt">
-          {productShort} is free and open source. Browse the code, report issues, or contribute on GitHub.
+          {t('aboutText', productShort)}
         </p>
         <p class="muted small about-txt">
-          Part of the One Million Lines project — try all our tools, all free and open source.
+          {t('omlText')}
         </p>
         <div class="row gap">
           <a class="ghost sm about-link" href="https://github.com/One-Million-Lines" target="_blank" rel="noopener noreferrer">
@@ -500,7 +503,7 @@ export function App() {
       </section>
 
       <footer class="ftr">
-        <span class="muted tiny">100% local · no account · no server</span>
+        <span class="muted tiny">{t('footerPrivacy')}</span>
         <FooterActions version={version} />
       </footer>
     </div>
@@ -514,7 +517,7 @@ function FooterActions({ version }: { version: string }) {
     <>
       <div class="row gap">
         <a class="tiny" href="https://github.com/One-Million-Lines" target="_blank" rel="noopener noreferrer">
-          Open source
+          {t('openSource')}
         </a>
         <a
           class="tiny"
@@ -524,7 +527,7 @@ function FooterActions({ version }: { version: string }) {
             setFeedbackOpen(true);
           }}
         >
-          Feedback
+          {t('feedback')}
         </a>
         <span class="muted tiny">v{version}</span>
       </div>
@@ -544,7 +547,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
   const submit = async () => {
     const text = description.trim();
     if (!text) {
-      setError('Please describe your feedback.');
+      setError(t('pleaseDescribeFeedback'));
       return;
     }
     setSubmitting(true);
@@ -567,7 +570,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
       setDescription('');
       setHoneypot('');
     } catch {
-      setError('Could not send feedback. Please try again.');
+      setError(t('couldNotSendFeedback'));
     } finally {
       setSubmitting(false);
     }
@@ -578,34 +581,34 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
       <div class="feedback-card">
         <div class="row between">
           <div>
-            <div class="brand-name">Send feedback</div>
-            <div class="muted small">Help improve SaveAIChat</div>
+            <div class="brand-name">{t('sendFeedback')}</div>
+            <div class="muted small">{t('helpImprove')}</div>
           </div>
-          <button class="ghost sm" onClick={onClose}>Close</button>
+          <button class="ghost sm" onClick={onClose}>{t('close')}</button>
         </div>
         {success ? (
-          <div class="note">Thanks — your feedback was sent.</div>
+          <div class="note">{t('thanksFeedbackSent')}</div>
         ) : (
           <>
-            <Field label="Feedback type">
+            <Field label={t('feedbackType')}>
               <select value={type} onChange={(e) => setType((e.target as HTMLSelectElement).value as FeedbackType)}>
-                <option value="bug">Bug report</option>
-                <option value="suggestion">Suggestion</option>
-                <option value="praise">Praise</option>
-                <option value="other">Other</option>
+                <option value="bug">{t('bugReport')}</option>
+                <option value="suggestion">{t('suggestion')}</option>
+                <option value="praise">{t('praise')}</option>
+                <option value="other">{t('other')}</option>
               </select>
             </Field>
-            <Field label="Description">
+            <Field label={t('description')}>
               <textarea
                 class="feedback-textarea"
-                placeholder="Describe your feedback…"
+                placeholder={t('describeFeedbackPlaceholder')}
                 maxLength={2000}
                 value={description}
                 onInput={(e) => setDescription((e.target as HTMLTextAreaElement).value)}
               />
             </Field>
             <label class="feedback-honeypot" aria-hidden="true">
-              Leave this empty
+              {t('leaveThisEmpty')}
               <input
                 type="text"
                 tabIndex={-1}
@@ -619,12 +622,12 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
         )}
         <div class="row gap feedback-actions">
           {success ? (
-            <button class="primary" onClick={onClose}>Done</button>
+            <button class="primary" onClick={onClose}>{t('done')}</button>
           ) : (
             <>
-              <button class="ghost" onClick={onClose} disabled={submitting}>Cancel</button>
+              <button class="ghost" onClick={onClose} disabled={submitting}>{t('cancel')}</button>
               <button class="primary" onClick={submit} disabled={submitting}>
-                {submitting ? 'Sending…' : 'Send feedback'}
+                {submitting ? t('sending') : t('sendFeedback')}
               </button>
             </>
           )}
@@ -647,9 +650,9 @@ function MessagePicker(props: {
   return (
     <div class="picker">
       <div class="row gap sm-row">
-        <button class="link" onClick={props.onAll}>All</button>
-        <button class="link" onClick={props.onNone}>None</button>
-        <button class="link" onClick={props.onInvert}>Invert</button>
+        <button class="link" onClick={props.onAll}>{t('all')}</button>
+        <button class="link" onClick={props.onNone}>{t('none')}</button>
+        <button class="link" onClick={props.onInvert}>{t('invert')}</button>
       </div>
       <div class="msg-list">
         {props.data.messages.map((m) => (
@@ -716,6 +719,44 @@ function snippet(m: ConversationExport['messages'][number]): string {
 
 function formatLabel(id: string): string {
   return FORMATS.find((f) => f.id === id)?.label ?? id.toUpperCase();
+}
+
+function productShortName(productId: string): string {
+  switch (productId) {
+    case 'chatgpt':
+      return t('extShortNameChatgpt');
+    case 'claude':
+      return t('extShortNameClaude');
+    case 'gemini':
+      return t('extShortNameGemini');
+    default:
+      return t('extShortNameUniversal');
+  }
+}
+
+function assetSummary(counts: { images: number; files: number; missing: number }): string {
+  const captured =
+    counts.images > 0 && counts.files > 0
+      ? t('assetSummaryImagesFiles', [String(counts.images), String(counts.files)])
+      : counts.images > 0
+        ? t('assetSummaryImages', String(counts.images))
+        : t('assetSummaryFiles', String(counts.files));
+  return counts.missing > 0
+    ? `${captured} · ${t('assetSummaryMissing', String(counts.missing))}`
+    : captured;
+}
+
+function compatibilityLabel(compatibility: ProviderStatus['compatibility'] | undefined): string {
+  switch (compatibility) {
+    case 'supported':
+      return t('compatSupported');
+    case 'degraded':
+      return t('compatDegraded');
+    case 'unavailable':
+      return t('compatUnavailable');
+    default:
+      return '';
+  }
 }
 
 function formatBytes(n: number): string {

@@ -1,5 +1,6 @@
 import type { ExportOptions } from '../core/options';
 import { baseNameFor } from '../core/filename';
+import { t as msg } from '../core/i18n';
 import type { ContentBlock, ConversationExport } from '../core/schema';
 import { blockToPlain, stripMd, titleFor, type ExportResult } from './types';
 import { THEMES, type ThemePalette } from './theme';
@@ -35,7 +36,7 @@ export async function exportPng(
   paint(ctx, data, o, { ...base, draw: true });
 
   const blob = await new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PNG encoding failed'))), 'image/png'),
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error(msg('pngEncodingFailed')))), 'image/png'),
   );
   const name = baseNameFor(data, o.filenameTemplate);
   return { blob, filename: `${name}.png`, mime: 'image/png', size: blob.size };
@@ -173,7 +174,7 @@ function paintBlock(
         if (p.draw) ctx.drawImage(img, x, s.y, w, h);
         s.y += h + 8;
       } else if (o.includeImages) {
-        write(`[image: ${block.alt ?? ''}]`, `italic ${fs}px sans-serif`, t.muted, x, fs * 1.4, maxWidth);
+        write(`[${msg('blockImage')}: ${block.alt ?? ''}]`, `italic ${fs}px sans-serif`, t.muted, x, fs * 1.4, maxWidth);
       }
       break;
     }

@@ -1,6 +1,6 @@
 {
   "name": "saveaichat",
-  "version": "0.3.2",
+  "version": "1.0.0",
   "private": true,
   "description": "SaveAIChat — export ChatGPT, Claude, Gemini and other AI chats to local PDF, DOCX, Markdown, HTML, TXT, JSON, CSV, PNG or ZIP. 100% local, no account, no server.",
   "license": "MIT",

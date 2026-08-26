@@ -1,5 +1,6 @@
 import type { ExportOptions } from '../core/options';
 import { baseNameFor } from '../core/filename';
+import { t } from '../core/i18n';
 import type { ConversationExport } from '../core/schema';
 import {
   BOM,
@@ -37,12 +38,12 @@ export function exportTxt(data: ConversationExport, o: ExportOptions): ExportRes
   );
   if (assets.length) {
     out.push('\n' + '='.repeat(60));
-    out.push('FILES & IMAGES');
-    out.push('(Plain text cannot embed files — export as ZIP, PDF, HTML or Markdown to include them.)');
+    out.push(t('filesAndImagesTitle'));
+    out.push(`(${t('plainTextCannotEmbed')})`);
     out.push('');
     assets.forEach((a, i) => {
-      const label = a.name || (a.kind === 'image' ? `image-${i + 1}` : `file-${i + 1}`);
-      const ref = a.url || '(captured locally — use another format to save the bytes)';
+      const label = a.name || (a.kind === 'image' ? t('defaultImageName', String(i + 1)) : t('defaultFileName', String(i + 1)));
+      const ref = a.url || `(${t('capturedLocallyUseAnotherFormat')})`;
       out.push(`- [${a.kind}] ${label}: ${ref}`);
     });
   }

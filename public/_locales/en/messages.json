@@ -1,0 +1,906 @@
+{
+  "extNameUniversal": {
+    "message": "SaveAIChat – AI Chat Exporter for ChatGPT, Claude & Gemini",
+    "description": "Extension name for universal product."
+  },
+  "extShortNameUniversal": {
+    "message": "SaveAIChat",
+    "description": "Short extension name for universal product."
+  },
+  "extDescUniversal": {
+    "message": "Export AI chats to local PDF, Word, Markdown, HTML, JSON or ZIP. Private, complete, no account or server.",
+    "description": "Manifest description for universal product."
+  },
+  "actionTitleUniversal": {
+    "message": "SaveAIChat — export this chat",
+    "description": "Browser action title for universal product."
+  },
+  "extNameChatgpt": {
+    "message": "ChatGPT Exporter by SaveAIChat",
+    "description": "Extension name for ChatGPT product."
+  },
+  "extShortNameChatgpt": {
+    "message": "ChatGPT Exporter",
+    "description": "Short extension name for ChatGPT product."
+  },
+  "extDescChatgpt": {
+    "message": "Export ChatGPT conversations to local PDF, Word, Markdown, HTML, JSON or ZIP. Private, complete, no account or server.",
+    "description": "Manifest description for ChatGPT product."
+  },
+  "actionTitleChatgpt": {
+    "message": "ChatGPT Exporter — export this chat",
+    "description": "Browser action title for ChatGPT product."
+  },
+  "extNameClaude": {
+    "message": "Claude Exporter by SaveAIChat",
+    "description": "Extension name for Claude product."
+  },
+  "extShortNameClaude": {
+    "message": "Claude Exporter",
+    "description": "Short extension name for Claude product."
+  },
+  "extDescClaude": {
+    "message": "Export Claude conversations and artifacts to local PDF, Word, Markdown, HTML, JSON or ZIP. Private, complete, no account or server.",
+    "description": "Manifest description for Claude product."
+  },
+  "actionTitleClaude": {
+    "message": "Claude Exporter — export this chat",
+    "description": "Browser action title for Claude product."
+  },
+  "extNameGemini": {
+    "message": "Gemini Exporter by SaveAIChat",
+    "description": "Extension name for Gemini product."
+  },
+  "extShortNameGemini": {
+    "message": "Gemini Exporter",
+    "description": "Short extension name for Gemini product."
+  },
+  "extDescGemini": {
+    "message": "Export Google Gemini conversations to local PDF, Word, Markdown, HTML, JSON or ZIP. Private, complete, no account or server.",
+    "description": "Manifest description for Gemini product."
+  },
+  "actionTitleGemini": {
+    "message": "Gemini Exporter — export this chat",
+    "description": "Browser action title for Gemini product."
+  },
+  "cmdOpenExportPanel": {
+    "message": "Open the export panel",
+    "description": "Keyboard command description."
+  },
+  "brandSubtitle": {
+    "message": "AI Chat Exporter",
+    "description": "Product subtitle in side panel."
+  },
+  "rescanPage": {
+    "message": "Re-scan this page",
+    "description": "Refresh button tooltip."
+  },
+  "noSupportedChatDetected": {
+    "message": "No supported AI chat detected",
+    "description": "Status when no provider is detected."
+  },
+  "detectingConversation": {
+    "message": "Detecting conversation…",
+    "description": "Loading status while detecting current page."
+  },
+  "emptyOpenConversation": {
+    "message": "Open a conversation on ChatGPT, Claude or Gemini, then reopen this panel.",
+    "description": "Empty state instruction."
+  },
+  "emptyReloadChatTab": {
+    "message": "If you just installed the extension, reload the chat tab once so the exporter can attach.",
+    "description": "Empty state reload instruction."
+  },
+  "conversationFallback": {
+    "message": "Conversation",
+    "description": "Fallback conversation title."
+  },
+  "messagesDetected": {
+    "message": "$1 messages detected",
+    "description": "Message count text."
+  },
+  "readingConversation": {
+    "message": "Reading conversation…",
+    "description": "Loading status while reading."
+  },
+  "assetSummaryImages": {
+    "message": "$1 images captured",
+    "description": "Asset summary for images."
+  },
+  "assetSummaryFiles": {
+    "message": "$1 files captured",
+    "description": "Asset summary for files."
+  },
+  "assetSummaryImagesFiles": {
+    "message": "$1 images · $2 files captured",
+    "description": "Asset summary for images and files."
+  },
+  "assetSummaryMissing": {
+    "message": "$1 kept as link",
+    "description": "Asset summary for missing assets."
+  },
+  "loading": {
+    "message": "Loading…",
+    "description": "Generic loading label."
+  },
+  "loadFullChat": {
+    "message": "Load full chat",
+    "description": "Button to scan/load full conversation."
+  },
+  "fullConversationLoaded": {
+    "message": "Full conversation loaded — $1 messages detected.",
+    "description": "Completeness success note."
+  },
+  "couldNotConfirmCompleteness": {
+    "message": "Could not confirm completeness.",
+    "description": "Completeness warning fallback."
+  },
+  "partialScanWarning": {
+    "message": "Message count was still changing when scanning stopped. Export may be partial.",
+    "description": "Completeness warning from adapter."
+  },
+  "extractionFailed": {
+    "message": "Extraction failed.",
+    "description": "Error shown when extraction fails."
+  },
+  "scanFailed": {
+    "message": "Scan failed.",
+    "description": "Error shown when scan fails."
+  },
+  "exportFailed": {
+    "message": "Export failed.",
+    "description": "Error shown when export fails."
+  },
+  "whatToExport": {
+    "message": "What to export",
+    "description": "Section label for selection."
+  },
+  "selectionEverything": {
+    "message": "Everything",
+    "description": "Selection option."
+  },
+  "selectionAiOnly": {
+    "message": "AI only",
+    "description": "Selection option."
+  },
+  "selectionYouOnly": {
+    "message": "You only",
+    "description": "Selection option."
+  },
+  "selectionPick": {
+    "message": "Pick…",
+    "description": "Selection option."
+  },
+  "selectedMessagesWillExport": {
+    "message": "$1 messages will be exported",
+    "description": "Selected message count."
+  },
+  "format": {
+    "message": "Format",
+    "description": "Format section label."
+  },
+  "optionsAppearance": {
+    "message": "Options & appearance",
+    "description": "Advanced options label."
+  },
+  "theme": {
+    "message": "Theme",
+    "description": "Theme field label."
+  },
+  "themeLight": {
+    "message": "Light",
+    "description": "Theme option."
+  },
+  "themeDark": {
+    "message": "Dark",
+    "description": "Theme option."
+  },
+  "themeMinimal": {
+    "message": "Minimal",
+    "description": "Theme option."
+  },
+  "themeBusiness": {
+    "message": "Business",
+    "description": "Theme option."
+  },
+  "pageSize": {
+    "message": "Page size",
+    "description": "Page size label."
+  },
+  "orientation": {
+    "message": "Orientation",
+    "description": "Orientation label."
+  },
+  "portrait": {
+    "message": "Portrait",
+    "description": "Portrait orientation."
+  },
+  "landscape": {
+    "message": "Landscape",
+    "description": "Landscape orientation."
+  },
+  "fontScale": {
+    "message": "Font scale",
+    "description": "Font size scale label."
+  },
+  "filename": {
+    "message": "Filename",
+    "description": "Filename label."
+  },
+  "assets": {
+    "message": "Assets",
+    "description": "Assets label."
+  },
+  "assetHandlingEmbed": {
+    "message": "Embed / bundle in a folder",
+    "description": "Asset handling option."
+  },
+  "assetHandlingDownload": {
+    "message": "Save all to a folder & link",
+    "description": "Asset handling option."
+  },
+  "assetHandlingUrlOnly": {
+    "message": "Reference by link only",
+    "description": "Asset handling option."
+  },
+  "roles": {
+    "message": "Roles",
+    "description": "Toggle label."
+  },
+  "timestamps": {
+    "message": "Timestamps",
+    "description": "Toggle label."
+  },
+  "modelLabels": {
+    "message": "Model labels",
+    "description": "Toggle label."
+  },
+  "images": {
+    "message": "Images",
+    "description": "Toggle label."
+  },
+  "citations": {
+    "message": "Citations",
+    "description": "Toggle label."
+  },
+  "reasoning": {
+    "message": "Reasoning",
+    "description": "Toggle label and block label."
+  },
+  "toolOutput": {
+    "message": "Tool output",
+    "description": "Toggle label."
+  },
+  "titlePage": {
+    "message": "Title page",
+    "description": "Toggle label."
+  },
+  "sourceUrl": {
+    "message": "Source URL",
+    "description": "Toggle label."
+  },
+  "tableOfContents": {
+    "message": "Table of contents",
+    "description": "Toggle label."
+  },
+  "pageBreakPerTurn": {
+    "message": "Page break/turn",
+    "description": "Toggle label."
+  },
+  "redactLocally": {
+    "message": "Redact locally",
+    "description": "Redaction section label."
+  },
+  "emails": {
+    "message": "Emails",
+    "description": "Redaction toggle."
+  },
+  "phones": {
+    "message": "Phones",
+    "description": "Redaction toggle."
+  },
+  "secretsKeys": {
+    "message": "Secrets/keys",
+    "description": "Redaction toggle."
+  },
+  "savePreset": {
+    "message": "Save preset",
+    "description": "Button label."
+  },
+  "presetNamePrompt": {
+    "message": "Preset name?",
+    "description": "Prompt for preset name."
+  },
+  "rendering": {
+    "message": "Rendering…",
+    "description": "Preview busy label."
+  },
+  "preview": {
+    "message": "Preview",
+    "description": "Preview button/section label."
+  },
+  "exporting": {
+    "message": "Exporting…",
+    "description": "Export busy label."
+  },
+  "exportFormat": {
+    "message": "Export $1",
+    "description": "Export button with format."
+  },
+  "savedLocally": {
+    "message": "✓ Saved locally",
+    "description": "Receipt success label."
+  },
+  "receiptSummary": {
+    "message": "$1 · $2 messages · $3 embedded assets",
+    "description": "Receipt details."
+  },
+  "receiptSummaryWarnings": {
+    "message": "$1 · $2 messages · $3 embedded assets · $4 warnings",
+    "description": "Receipt details with warnings."
+  },
+  "close": {
+    "message": "Close",
+    "description": "Close button."
+  },
+  "exportPreviewTitle": {
+    "message": "Export preview",
+    "description": "Iframe title."
+  },
+  "aboutProduct": {
+    "message": "About $1",
+    "description": "About heading."
+  },
+  "aboutText": {
+    "message": "$1 is free and open source. Browse the code, report issues, or contribute on GitHub.",
+    "description": "About copy."
+  },
+  "omlText": {
+    "message": "Part of the One Million Lines project — try all our tools, all free and open source.",
+    "description": "One Million Lines project copy."
+  },
+  "openSource": {
+    "message": "Open source",
+    "description": "Footer link."
+  },
+  "feedback": {
+    "message": "Feedback",
+    "description": "Feedback link."
+  },
+  "footerPrivacy": {
+    "message": "100% local · no account · no server",
+    "description": "Privacy footer."
+  },
+  "sendFeedback": {
+    "message": "Send feedback",
+    "description": "Feedback modal heading/button."
+  },
+  "helpImprove": {
+    "message": "Help improve SaveAIChat",
+    "description": "Feedback modal subtitle."
+  },
+  "thanksFeedbackSent": {
+    "message": "Thanks — your feedback was sent.",
+    "description": "Feedback success message."
+  },
+  "feedbackType": {
+    "message": "Feedback type",
+    "description": "Feedback type label."
+  },
+  "bugReport": {
+    "message": "Bug report",
+    "description": "Feedback type option."
+  },
+  "suggestion": {
+    "message": "Suggestion",
+    "description": "Feedback type option."
+  },
+  "praise": {
+    "message": "Praise",
+    "description": "Feedback type option."
+  },
+  "other": {
+    "message": "Other",
+    "description": "Feedback type option."
+  },
+  "description": {
+    "message": "Description",
+    "description": "Description field label."
+  },
+  "describeFeedbackPlaceholder": {
+    "message": "Describe your feedback…",
+    "description": "Feedback placeholder."
+  },
+  "leaveThisEmpty": {
+    "message": "Leave this empty",
+    "description": "Honeypot label."
+  },
+  "done": {
+    "message": "Done",
+    "description": "Done button."
+  },
+  "cancel": {
+    "message": "Cancel",
+    "description": "Cancel button."
+  },
+  "sending": {
+    "message": "Sending…",
+    "description": "Sending busy label."
+  },
+  "pleaseDescribeFeedback": {
+    "message": "Please describe your feedback.",
+    "description": "Feedback validation error."
+  },
+  "couldNotSendFeedback": {
+    "message": "Could not send feedback. Please try again.",
+    "description": "Feedback submit error."
+  },
+  "all": {
+    "message": "All",
+    "description": "Select all link."
+  },
+  "none": {
+    "message": "None",
+    "description": "Select none link."
+  },
+  "invert": {
+    "message": "Invert",
+    "description": "Invert selection link."
+  },
+  "formatPdfDescription": {
+    "message": "Searchable, printable document",
+    "description": "PDF format description."
+  },
+  "formatPdfAssetNote": {
+    "message": "Images are embedded; other files (e.g. .xlsx, .zip) and code are saved to an assets folder and delivered as a .zip.",
+    "description": "PDF asset note."
+  },
+  "formatDocxLabel": {
+    "message": "Word (DOCX)",
+    "description": "DOCX format label."
+  },
+  "formatDocxDescription": {
+    "message": "Editable document",
+    "description": "DOCX format description."
+  },
+  "formatDocxAssetNote": {
+    "message": "Images are embedded; other files and code are saved to an assets folder and delivered as a .zip.",
+    "description": "DOCX asset note."
+  },
+  "formatMarkdownDescription": {
+    "message": "Portable, PKM-friendly",
+    "description": "Markdown format description."
+  },
+  "formatMarkdownAssetNote": {
+    "message": "Images, files and code are saved to an assets folder and linked (delivered as a .zip).",
+    "description": "Markdown asset note."
+  },
+  "formatHtmlDescription": {
+    "message": "Self-contained web page",
+    "description": "HTML format description."
+  },
+  "formatHtmlAssetNote": {
+    "message": "Images embed inline; other files and code are saved to an assets folder (delivered as a .zip).",
+    "description": "HTML asset note."
+  },
+  "formatTxtLabel": {
+    "message": "Plain text",
+    "description": "TXT format label."
+  },
+  "formatTxtDescription": {
+    "message": "Universal copy",
+    "description": "TXT format description."
+  },
+  "formatTxtAssetNote": {
+    "message": "Plain text can't include images or files — they're listed as links at the end. Use PDF, HTML, Markdown, DOCX or ZIP to include them.",
+    "description": "TXT asset note."
+  },
+  "formatJsonDescription": {
+    "message": "Structured backup",
+    "description": "JSON format description."
+  },
+  "formatJsonAssetNote": {
+    "message": "Captured images and files are embedded as data inside the JSON.",
+    "description": "JSON asset note."
+  },
+  "formatCsvDescription": {
+    "message": "One row per message",
+    "description": "CSV format description."
+  },
+  "formatCsvAssetNote": {
+    "message": "CSV can't include images or files — they're referenced by link only. Use PDF, HTML, Markdown, DOCX or ZIP to include them.",
+    "description": "CSV asset note."
+  },
+  "formatPngLabel": {
+    "message": "Image (PNG)",
+    "description": "PNG format label."
+  },
+  "formatPngDescription": {
+    "message": "Quick visual share",
+    "description": "PNG format description."
+  },
+  "formatPngAssetNote": {
+    "message": "Inline images are drawn into the picture; separate files cannot be included.",
+    "description": "PNG asset note."
+  },
+  "formatZipLabel": {
+    "message": "ZIP archive",
+    "description": "ZIP format label."
+  },
+  "formatZipDescription": {
+    "message": "Everything + assets",
+    "description": "ZIP format description."
+  },
+  "formatZipAssetNote": {
+    "message": "Includes Markdown, HTML, JSON plus every image, file and code snippet.",
+    "description": "ZIP asset note."
+  },
+  "metaModel": {
+    "message": "Model",
+    "description": "Export metadata label."
+  },
+  "metaSource": {
+    "message": "Source",
+    "description": "Export metadata label."
+  },
+  "metaExported": {
+    "message": "Exported",
+    "description": "Export metadata label."
+  },
+  "metaCreated": {
+    "message": "Created",
+    "description": "Export metadata label."
+  },
+  "defaultDocumentTitle": {
+    "message": "AI conversation",
+    "description": "Default export document title."
+  },
+  "blockImage": {
+    "message": "image",
+    "description": "Plain text image marker."
+  },
+  "blockFile": {
+    "message": "file",
+    "description": "Plain text file marker."
+  },
+  "blockArtifact": {
+    "message": "artifact",
+    "description": "Plain text artifact marker."
+  },
+  "blockTool": {
+    "message": "tool",
+    "description": "Plain text tool marker."
+  },
+  "thinking": {
+    "message": "Thinking",
+    "description": "Visible reasoning label from Claude."
+  },
+  "pdfContents": {
+    "message": "Contents",
+    "description": "PDF table of contents title."
+  },
+  "exportedUsingOml": {
+    "message": "Exported using One Million Lines SaveAIChat",
+    "description": "Footer in exported files."
+  },
+  "htmlFooter": {
+    "message": "Exported using $1 SaveAIChat",
+    "description": "HTML footer with linked One Million Lines placeholder."
+  },
+  "filesAndImagesTitle": {
+    "message": "FILES & IMAGES",
+    "description": "TXT asset section title."
+  },
+  "plainTextCannotEmbed": {
+    "message": "Plain text cannot embed files — export as ZIP, PDF, HTML or Markdown to include them.",
+    "description": "TXT asset limitation note."
+  },
+  "capturedLocallyUseAnotherFormat": {
+    "message": "captured locally — use another format to save the bytes",
+    "description": "TXT asset fallback."
+  },
+  "zipReadmeTitle": {
+    "message": "SaveAIChat export archive",
+    "description": "ZIP README title."
+  },
+  "bundleReadmeTitle": {
+    "message": "SaveAIChat export",
+    "description": "Bundle README title."
+  },
+  "mainDocument": {
+    "message": "Main document: $1",
+    "description": "README main document line."
+  },
+  "archiveKeepsTogetherLine1": {
+    "message": "This archive keeps the conversation together with everything the AI",
+    "description": "Bundle README first line."
+  },
+  "archiveKeepsTogetherLine2": {
+    "message": "produced. Open the main document; linked files live in the assets folder.",
+    "description": "Bundle README second line."
+  },
+  "generatedLocally": {
+    "message": "Generated locally in your browser. No data left your device.",
+    "description": "README privacy line."
+  },
+  "archiveTitle": {
+    "message": "Title:    $1",
+    "description": "ZIP README title line."
+  },
+  "archiveProvider": {
+    "message": "Provider: $1",
+    "description": "ZIP README provider line."
+  },
+  "archiveSource": {
+    "message": "Source:   $1",
+    "description": "ZIP README source line."
+  },
+  "archiveExported": {
+    "message": "Exported: $1",
+    "description": "ZIP README exported line."
+  },
+  "archiveMessages": {
+    "message": "Messages: $1",
+    "description": "ZIP README messages line."
+  },
+  "archiveContents": {
+    "message": "Contents:",
+    "description": "ZIP README contents label."
+  },
+  "archiveMd": {
+    "message": "conversation.md    Readable Markdown copy",
+    "description": "ZIP README file description."
+  },
+  "archiveHtml": {
+    "message": "conversation.html  Self-contained HTML copy",
+    "description": "ZIP README file description."
+  },
+  "archiveJson": {
+    "message": "conversation.json  Canonical structured data (schema $1)",
+    "description": "ZIP README file description."
+  },
+  "archiveImages": {
+    "message": "assets/images/     $1 embedded image(s)",
+    "description": "ZIP README image count."
+  },
+  "archiveFiles": {
+    "message": "assets/files/      $1 downloaded file(s) (spreadsheets, PDFs, …)",
+    "description": "ZIP README file count."
+  },
+  "archiveCode": {
+    "message": "assets/code/       $1 code snippet(s) as source files",
+    "description": "ZIP README code count."
+  },
+  "archiveManifest": {
+    "message": "manifest.json      File list with SHA-256 checksums",
+    "description": "ZIP README manifest description."
+  },
+  "bundleImages": {
+    "message": "assets/images/  $1 image(s)",
+    "description": "Bundle README image count."
+  },
+  "bundleFiles": {
+    "message": "assets/files/   $1 attached file(s)",
+    "description": "Bundle README file count."
+  },
+  "bundleCode": {
+    "message": "assets/code/    $1 code snippet(s)",
+    "description": "Bundle README code count."
+  },
+  "roleYou": {
+    "message": "You",
+    "description": "Role label for user messages."
+  },
+  "roleSystem": {
+    "message": "System",
+    "description": "Role label."
+  },
+  "roleTool": {
+    "message": "Tool",
+    "description": "Role label."
+  },
+  "roleMessage": {
+    "message": "Message",
+    "description": "Fallback role label."
+  },
+  "providerGeneric": {
+    "message": "AI Chat",
+    "description": "Generic provider label."
+  },
+  "warningNoMessages": {
+    "message": "$1: no messages were detected. The page layout may have changed.",
+    "description": "Warning when no messages are found."
+  },
+  "warningImageKeptLink": {
+    "message": "An image could not be captured locally and is kept as a link.",
+    "description": "Warning for uncaptured image."
+  },
+  "warningFileKeptLink": {
+    "message": "The file \"$1\" could not be downloaded locally and is kept as a link.",
+    "description": "Warning for uncaptured file."
+  },
+  "contentExportTitle": {
+    "message": "Export this chat (SaveAIChat)",
+    "description": "Injected export button title."
+  },
+  "contentExportAria": {
+    "message": "Export this chat with SaveAIChat",
+    "description": "Injected export button aria label."
+  },
+  "contentExportButton": {
+    "message": "Export",
+    "description": "Injected export button label."
+  },
+  "unknownRequest": {
+    "message": "Unknown request",
+    "description": "Unknown request error."
+  },
+  "noActiveTab": {
+    "message": "No active tab.",
+    "description": "No active tab error."
+  },
+  "unexpectedResponse": {
+    "message": "Unexpected response.",
+    "description": "Unexpected content response error."
+  },
+  "unsupportedOrReload": {
+    "message": "This page is not a supported AI chat, or needs a reload after installing.",
+    "description": "Unsupported page error."
+  },
+  "couldNotScanConversation": {
+    "message": "Could not scan the conversation.",
+    "description": "Scan error."
+  },
+  "contextMenuExportSelected": {
+    "message": "Export selected AI messages",
+    "description": "Context menu title."
+  },
+  "pageSizeA4": {
+    "message": "A4",
+    "description": "A4 page size option."
+  },
+  "pageSizeLetter": {
+    "message": "Letter",
+    "description": "Letter page size option."
+  },
+  "pageSizeLegal": {
+    "message": "Legal",
+    "description": "Legal page size option."
+  },
+  "tableColumn": {
+    "message": "Column $1",
+    "description": "Fallback table column header."
+  },
+  "csvIndex": {
+    "message": "index",
+    "description": "CSV header."
+  },
+  "csvRole": {
+    "message": "role",
+    "description": "CSV header."
+  },
+  "csvAuthor": {
+    "message": "author",
+    "description": "CSV header."
+  },
+  "csvModel": {
+    "message": "model",
+    "description": "CSV header."
+  },
+  "csvCreatedAt": {
+    "message": "created_at",
+    "description": "CSV header."
+  },
+  "csvText": {
+    "message": "text",
+    "description": "CSV header."
+  },
+  "csvBlocksJson": {
+    "message": "blocks_json",
+    "description": "CSV header."
+  },
+  "redacted": {
+    "message": "[redacted]",
+    "description": "Replacement text for locally redacted content."
+  },
+  "defaultImageName": {
+    "message": "image-$1",
+    "description": "Fallback image name."
+  },
+  "defaultFileName": {
+    "message": "file-$1",
+    "description": "Fallback file name."
+  },
+  "unsupportedFormat": {
+    "message": "Unsupported format: $1",
+    "description": "Error for unknown export format."
+  },
+  "pngEncodingFailed": {
+    "message": "PNG encoding failed",
+    "description": "Error when PNG render fails."
+  },
+  "readFailed": {
+    "message": "Read failed",
+    "description": "Error when reading a file/blob fails."
+  },
+  "optionsTitle": {
+    "message": "SaveAIChat — Settings & Help",
+    "description": "Options page title."
+  },
+  "optionsIntro": {
+    "message": "Export your AI conversations to clean local files — private, complete and beautifully formatted. Everything runs in your browser. No account, no server, nothing uploaded.",
+    "description": "Options page introduction."
+  },
+  "optionsHowToUse": {
+    "message": "How to use",
+    "description": "Options help heading."
+  },
+  "optionsUseOpenConversation": {
+    "message": "Open a conversation on a supported AI site.",
+    "description": "Options step."
+  },
+  "optionsUseClickExport": {
+    "message": "Click the Export button in the page corner, click the toolbar icon, or press Alt/Option + Shift + E.",
+    "description": "Options step."
+  },
+  "optionsUsePickExport": {
+    "message": "Pick what to export, choose a format, preview, then export locally.",
+    "description": "Options step."
+  },
+  "optionsSupportedProviders": {
+    "message": "Supported providers",
+    "description": "Options supported providers heading."
+  },
+  "optionsDegradedNote": {
+    "message": "* best-effort adapters, marked “degraded” in the panel while their layouts are being hardened.",
+    "description": "Options degraded providers note."
+  },
+  "optionsFormatsHeading": {
+    "message": "Formats",
+    "description": "Options formats heading."
+  },
+  "optionsFormatsText": {
+    "message": "PDF · DOCX · Markdown · HTML · TXT · JSON · CSV · PNG · ZIP — all generated locally.",
+    "description": "Options formats text."
+  },
+  "optionsPrivacyHeading": {
+    "message": "Privacy",
+    "description": "Options privacy heading."
+  },
+  "optionsPrivacyLocal": {
+    "message": "Conversation extraction and every file renderer run on-device.",
+    "description": "Options privacy item."
+  },
+  "optionsPrivacyNoServer": {
+    "message": "No chat text, prompt, response, image, URL or title is sent to any server.",
+    "description": "Options privacy item."
+  },
+  "optionsPrivacyStorage": {
+    "message": "Only your settings and presets are stored, using local browser storage.",
+    "description": "Options privacy item."
+  },
+  "optionsPrivacyPermissions": {
+    "message": "Permissions are limited to the AI sites you use plus local downloads.",
+    "description": "Options privacy item."
+  },
+  "optionsOpenSourceHeading": {
+    "message": "Open source",
+    "description": "Options open source heading."
+  },
+  "optionsOpenSourceText": {
+    "message": "SaveAIChat is open source and part of onemillionlines.com. Contributions and adapter fixes are welcome.",
+    "description": "Options open source text."
+  },
+  "compatSupported": {
+    "message": "supported",
+    "description": "Compatibility label."
+  },
+  "compatDegraded": {
+    "message": "degraded",
+    "description": "Compatibility label."
+  },
+  "compatUnavailable": {
+    "message": "unavailable",
+    "description": "Compatibility label."
+  }
+}

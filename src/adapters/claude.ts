@@ -1,5 +1,6 @@
 import type { ContentBlock, MessageRole, ProviderId } from '../core/schema';
 import { elementToBlocks } from '../core/html-to-blocks';
+import { t } from '../core/i18n';
 import { BaseAdapter } from './base';
 import type { Compatibility, ExtractOptions, MessageLocation } from './types';
 
@@ -44,7 +45,7 @@ export class ClaudeAdapter extends BaseAdapter {
     const blocks = super.extractBlocks(el, role, o);
     if (role === 'assistant' && o.includeReasoning) {
       const thinking = extractThinking(el);
-      if (thinking.length) blocks.unshift({ type: 'reasoning', label: 'Thinking', blocks: thinking });
+      if (thinking.length) blocks.unshift({ type: 'reasoning', label: t('thinking'), blocks: thinking });
     }
     return blocks;
   }

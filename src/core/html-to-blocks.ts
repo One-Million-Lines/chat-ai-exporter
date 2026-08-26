@@ -7,6 +7,7 @@ import type {
   ListItem,
   TableBlock,
 } from './schema';
+import { t } from './i18n';
 import { isSafeUrl, normalizeWhitespace } from './sanitize';
 import { extensionFromUrl, guessMimeFromUrl, nameFromUrl } from './asset-capture';
 
@@ -231,7 +232,7 @@ function tableToBlock(el: Element): TableBlock | null {
   }
   const body = bodyRows.map(parseRow).filter((r) => r.some((c) => c !== ''));
   if (!header.length && body.length) {
-    header = body[0].map((_, i) => `Column ${i + 1}`);
+    header = body[0].map((_, i) => t('tableColumn', String(i + 1)));
   }
   return { type: 'table', header, rows: body };
 }

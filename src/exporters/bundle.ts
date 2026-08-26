@@ -4,6 +4,7 @@
  * locally with fflate; no network involved.
  */
 import { strToU8, zipSync } from 'fflate';
+import { t } from '../core/i18n';
 import type { AssetPlan } from './asset-plan';
 import type { ExportResult } from './types';
 
@@ -42,25 +43,25 @@ export async function blobToBytes(blob: Blob): Promise<Uint8Array> {
   return new Promise((resolve, reject) => {
     const fr = new FileReader();
     fr.onload = () => resolve(new Uint8Array(fr.result as ArrayBuffer));
-    fr.onerror = () => reject(fr.error ?? new Error('read failed'));
+    fr.onerror = () => reject(fr.error ?? new Error(t('readFailed')));
     fr.readAsArrayBuffer(blob);
   });
 }
 
 function readme(primary: string, plan: AssetPlan): string {
   const lines = [
-    'SaveAIChat export',
+    t('bundleReadmeTitle'),
     '=================',
     '',
-    `Main document: ${primary}`,
+    t('mainDocument', primary),
     '',
-    'This archive keeps the conversation together with everything the AI',
-    'produced. Open the main document; linked files live in the assets folder.',
+    t('archiveKeepsTogetherLine1'),
+    t('archiveKeepsTogetherLine2'),
     '',
   ];
-  if (plan.images.length) lines.push(`  assets/images/  ${plan.images.length} image(s)`);
-  if (plan.files.length) lines.push(`  assets/files/   ${plan.files.length} attached file(s)`);
-  if (plan.code.length) lines.push(`  assets/code/    ${plan.code.length} code snippet(s)`);
-  lines.push('', 'Generated locally in your browser. No data left your device.', '');
+  if (plan.images.length) lines.push(`  ${t('bundleImages', String(plan.images.length))}`);
+  if (plan.files.length) lines.push(`  ${t('bundleFiles', String(plan.files.length))}`);
+  if (plan.code.length) lines.push(`  ${t('bundleCode', String(plan.code.length))}`);
+  lines.push('', t('generatedLocally'), '');
   return lines.join('\n');
 }

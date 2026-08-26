@@ -1,5 +1,6 @@
 import type { ExportOptions } from '../core/options';
 import { baseNameFor } from '../core/filename';
+import { t } from '../core/i18n';
 import type { ContentBlock, ConversationExport } from '../core/schema';
 import { buildMeta, makeResult, titleFor, type ExportResult } from './types';
 
@@ -74,14 +75,14 @@ function renderBlock(block: ContentBlock, o: ExportOptions, depth: number): stri
         .map((c, i) => `[${c.label ?? i + 1}] [${c.title ?? c.url}](${c.url})`)
         .join('\n');
     case 'artifact':
-      return `> **Artifact${block.title ? ': ' + block.title : ''}**\n\n` + renderBlocks(block.blocks, o, depth);
+      return `> **${t('blockArtifact')}${block.title ? ': ' + block.title : ''}**\n\n` + renderBlocks(block.blocks, o, depth);
     case 'tool_call':
-      return o.includeToolOutput ? '```\n' + `Tool: ${block.name ?? ''}\n${block.input ?? ''}` + '\n```' : '';
+      return o.includeToolOutput ? '```\n' + `${t('blockTool')}: ${block.name ?? ''}\n${block.input ?? ''}` + '\n```' : '';
     case 'tool_result':
       return o.includeToolOutput ? renderBlocks(block.blocks, o, depth) : '';
     case 'reasoning':
       return o.includeReasoning
-        ? `<details><summary>${block.label ?? 'Reasoning'}</summary>\n\n${renderBlocks(block.blocks, o, depth)}\n\n</details>`
+        ? `<details><summary>${block.label ?? t('reasoning')}</summary>\n\n${renderBlocks(block.blocks, o, depth)}\n\n</details>`
         : '';
     case 'divider':
       return '---';

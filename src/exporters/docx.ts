@@ -17,6 +17,7 @@ import {
 import type { ExportOptions } from '../core/options';
 import { baseNameFor } from '../core/filename';
 import { parseInlineMarkdown } from '../core/inline-md';
+import { t as msg } from '../core/i18n';
 import type { ContentBlock, ConversationExport, InlineRun } from '../core/schema';
 import { THEMES } from './theme';
 import { buildMeta, titleFor, type ExportResult } from './types';
@@ -165,12 +166,12 @@ function emitBlock(block: ContentBlock, o: ExportOptions, out: (Paragraph | Tabl
       }
       break;
     case 'artifact':
-      out.push(new Paragraph({ children: [new TextRun({ text: `Artifact${block.title ? ': ' + block.title : ''}`, bold: true })] }));
+      out.push(new Paragraph({ children: [new TextRun({ text: `${msg('blockArtifact')}${block.title ? ': ' + block.title : ''}`, bold: true })] }));
       for (const b of block.blocks) emitBlock(b, o, out);
       break;
     case 'tool_call':
       if (o.includeToolOutput) {
-        out.push(new Paragraph({ children: [new TextRun({ text: `Tool: ${block.name ?? ''} ${block.input ?? ''}`, font: 'Courier New', size: 18 })] }));
+        out.push(new Paragraph({ children: [new TextRun({ text: `${msg('blockTool')}: ${block.name ?? ''} ${block.input ?? ''}`, font: 'Courier New', size: 18 })] }));
       }
       break;
     case 'tool_result':
@@ -178,7 +179,7 @@ function emitBlock(block: ContentBlock, o: ExportOptions, out: (Paragraph | Tabl
       break;
     case 'reasoning':
       if (o.includeReasoning) {
-        out.push(new Paragraph({ children: [new TextRun({ text: block.label ?? 'Reasoning', italics: true, color: t.muted.replace('#', '') })] }));
+        out.push(new Paragraph({ children: [new TextRun({ text: block.label ?? msg('reasoning'), italics: true, color: t.muted.replace('#', '') })] }));
         for (const b of block.blocks) emitBlock(b, o, out);
       }
       break;
@@ -263,7 +264,7 @@ function emitImage(block: Extract<ContentBlock, { type: 'image' }>, out: (Paragr
   if (!m) {
     // Remote, SVG or WebP: Word can't embed reliably — keep a placeholder; the
     // original file still travels in the assets folder for folder/zip exports.
-    out.push(new Paragraph({ children: [new TextRun({ text: `[image: ${block.alt ?? block.src}]`, italics: true })] }));
+    out.push(new Paragraph({ children: [new TextRun({ text: `[${msg('blockImage')}: ${block.alt ?? block.src}]`, italics: true })] }));
     return;
   }
   try {
@@ -279,7 +280,7 @@ function emitImage(block: Extract<ContentBlock, { type: 'image' }>, out: (Paragr
       }),
     );
   } catch {
-    out.push(new Paragraph({ children: [new TextRun({ text: `[image]`, italics: true })] }));
+    out.push(new Paragraph({ children: [new TextRun({ text: `[${msg('blockImage')}]`, italics: true })] }));
   }
 }
 

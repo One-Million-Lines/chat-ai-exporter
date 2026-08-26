@@ -4,6 +4,7 @@ import type {
   ContentBlock,
   ConversationExport,
 } from '../core/schema';
+import { t } from '../core/i18n';
 
 export interface ExportResult {
   blob: Blob;
@@ -38,14 +39,14 @@ export interface MetaLine {
 export function buildMeta(data: ConversationExport, o: ExportOptions): MetaLine[] {
   const lines: MetaLine[] = [];
   if (o.includeModelLabels && data.models.length) {
-    lines.push({ label: 'Model', value: data.models.join(', ') });
+    lines.push({ label: t('metaModel'), value: data.models.join(', ') });
   }
-  if (o.includeSourceUrl) lines.push({ label: 'Source', value: data.source.url });
+  if (o.includeSourceUrl) lines.push({ label: t('metaSource'), value: data.source.url });
   if (o.includeExportDate) {
-    lines.push({ label: 'Exported', value: new Date(data.source.exportedAt).toLocaleString() });
+    lines.push({ label: t('metaExported'), value: new Date(data.source.exportedAt).toLocaleString() });
   }
   if (data.source.createdAt) {
-    lines.push({ label: 'Created', value: data.source.createdAt });
+    lines.push({ label: t('metaCreated'), value: data.source.createdAt });
   }
   return lines;
 }
@@ -69,19 +70,19 @@ export function blockToPlain(block: ContentBlock): string {
     case 'math':
       return block.tex;
     case 'image':
-      return block.alt ? `[image: ${block.alt}]` : '[image]';
+      return block.alt ? `[${t('blockImage')}: ${block.alt}]` : `[${t('blockImage')}]`;
     case 'file':
-      return `[file: ${block.name}]`;
+      return `[${t('blockFile')}: ${block.name}]`;
     case 'citation':
       return block.citations.map((c) => `${c.title ?? c.label ?? c.url} (${c.url})`).join('; ');
     case 'artifact':
-      return `[artifact${block.title ? ': ' + block.title : ''}]\n` + block.blocks.map(blockToPlain).join('\n');
+      return `[${t('blockArtifact')}${block.title ? ': ' + block.title : ''}]\n` + block.blocks.map(blockToPlain).join('\n');
     case 'tool_call':
-      return `[tool: ${block.name ?? ''}] ${block.input ?? ''}`;
+      return `[${t('blockTool')}: ${block.name ?? ''}] ${block.input ?? ''}`;
     case 'tool_result':
       return block.blocks.map(blockToPlain).join('\n');
     case 'reasoning':
-      return `[reasoning] ` + block.blocks.map(blockToPlain).join('\n');
+      return `[${t('reasoning')}] ` + block.blocks.map(blockToPlain).join('\n');
     case 'divider':
       return '---';
     default:
@@ -105,5 +106,5 @@ export function stripMd(text: string): string {
 }
 
 export function titleFor(data: ConversationExport, o: ExportOptions): string {
-  return o.documentTitle?.trim() || data.source.title || 'AI conversation';
+  return o.documentTitle?.trim() || data.source.title || t('defaultDocumentTitle');
 }

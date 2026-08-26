@@ -4,6 +4,7 @@ import type {
   ContentBlock,
   ConversationExport,
 } from './schema';
+import { t } from './i18n';
 
 /**
  * Local-only redaction. Applied to the canonical model before rendering so
@@ -23,8 +24,6 @@ const SECRET_RES: RegExp[] = [
   /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g,
 ];
 
-const MASK = '[redacted]';
-
 export function buildRedactor(opts: RedactionOptions): (text: string) => string {
   const patterns: RegExp[] = [];
   if (opts.emails) patterns.push(EMAIL_RE);
@@ -42,7 +41,7 @@ export function buildRedactor(opts: RedactionOptions): (text: string) => string 
   return (text: string) => {
     let out = text;
     for (const re of patterns) {
-      out = out.replace(re, MASK);
+      out = out.replace(re, t('redacted'));
     }
     return out;
   };

@@ -15,6 +15,7 @@ import type { ExportResult } from './types';
 import { exportZip } from './zip';
 import { materializeAssets } from './materialize';
 import { bundleWithAssets, blobToBytes } from './bundle';
+import { t } from '../core/i18n';
 
 export * from './types';
 
@@ -33,15 +34,15 @@ export interface FormatInfo {
 }
 
 export const FORMATS: FormatInfo[] = [
-  { id: 'pdf', label: 'PDF', ext: 'pdf', description: 'Searchable, printable document', media: 'embed', assetNote: 'Images are embedded; other files (e.g. .xlsx, .zip) and code are saved to an assets folder and delivered as a .zip.' },
-  { id: 'docx', label: 'Word (DOCX)', ext: 'docx', description: 'Editable document', media: 'embed', assetNote: 'Images are embedded; other files and code are saved to an assets folder and delivered as a .zip.' },
-  { id: 'markdown', label: 'Markdown', ext: 'md', description: 'Portable, PKM-friendly', media: 'folder', assetNote: 'Images, files and code are saved to an assets folder and linked (delivered as a .zip).' },
-  { id: 'html', label: 'HTML', ext: 'html', description: 'Self-contained web page', media: 'embed', assetNote: 'Images embed inline; other files and code are saved to an assets folder (delivered as a .zip).' },
-  { id: 'txt', label: 'Plain text', ext: 'txt', description: 'Universal copy', media: 'link-only', assetNote: "Plain text can't include images or files — they're listed as links at the end. Use PDF, HTML, Markdown, DOCX or ZIP to include them." },
-  { id: 'json', label: 'JSON', ext: 'json', description: 'Structured backup', media: 'embed', assetNote: 'Captured images and files are embedded as data inside the JSON.' },
-  { id: 'csv', label: 'CSV', ext: 'csv', description: 'One row per message', media: 'link-only', assetNote: "CSV can't include images or files — they're referenced by link only. Use PDF, HTML, Markdown, DOCX or ZIP to include them." },
-  { id: 'png', label: 'Image (PNG)', ext: 'png', description: 'Quick visual share', media: 'embed', assetNote: 'Inline images are drawn into the picture; separate files cannot be included.' },
-  { id: 'zip', label: 'ZIP archive', ext: 'zip', description: 'Everything + assets', media: 'folder', assetNote: 'Includes Markdown, HTML, JSON plus every image, file and code snippet.' },
+  { id: 'pdf', label: 'PDF', ext: 'pdf', description: t('formatPdfDescription'), media: 'embed', assetNote: t('formatPdfAssetNote') },
+  { id: 'docx', label: t('formatDocxLabel'), ext: 'docx', description: t('formatDocxDescription'), media: 'embed', assetNote: t('formatDocxAssetNote') },
+  { id: 'markdown', label: 'Markdown', ext: 'md', description: t('formatMarkdownDescription'), media: 'folder', assetNote: t('formatMarkdownAssetNote') },
+  { id: 'html', label: 'HTML', ext: 'html', description: t('formatHtmlDescription'), media: 'embed', assetNote: t('formatHtmlAssetNote') },
+  { id: 'txt', label: t('formatTxtLabel'), ext: 'txt', description: t('formatTxtDescription'), media: 'link-only', assetNote: t('formatTxtAssetNote') },
+  { id: 'json', label: 'JSON', ext: 'json', description: t('formatJsonDescription'), media: 'embed', assetNote: t('formatJsonAssetNote') },
+  { id: 'csv', label: 'CSV', ext: 'csv', description: t('formatCsvDescription'), media: 'link-only', assetNote: t('formatCsvAssetNote') },
+  { id: 'png', label: t('formatPngLabel'), ext: 'png', description: t('formatPngDescription'), media: 'embed', assetNote: t('formatPngAssetNote') },
+  { id: 'zip', label: t('formatZipLabel'), ext: 'zip', description: t('formatZipDescription'), media: 'folder', assetNote: t('formatZipAssetNote') },
 ];
 
 const REGISTRY: Record<ExportFormat, (d: ConversationExport, o: ExportOptions) => Promise<ExportResult> | ExportResult> = {
@@ -67,7 +68,7 @@ export async function runExport(
 ): Promise<ExportResult> {
   const prepared = prepareForExport(data, options);
   const exporter = REGISTRY[options.format];
-  if (!exporter) throw new Error(`Unsupported format: ${options.format}`);
+  if (!exporter) throw new Error(t('unsupportedFormat', options.format));
 
   const { data: materialized, plan, bundle } = materializeAssets(prepared, options, options.format);
   const result = await exporter(materialized, options);

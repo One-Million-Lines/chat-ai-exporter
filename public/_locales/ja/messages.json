@@ -1,0 +1,680 @@
+{
+  "extNameUniversal": {
+    "message": "SaveAIChat – ChatGPT、Claude、Gemini 用 AI チャットエクスポーター"
+  },
+  "extShortNameUniversal": {
+    "message": "SaveAIChat"
+  },
+  "extDescUniversal": {
+    "message": "AI チャットをローカルの PDF、Word、Markdown、HTML、JSON、ZIP に書き出し。非公開、完全、アカウントもサーバーも不要。"
+  },
+  "actionTitleUniversal": {
+    "message": "SaveAIChat — このチャットを書き出す"
+  },
+  "extNameChatgpt": {
+    "message": "SaveAIChat の ChatGPT エクスポーター"
+  },
+  "extShortNameChatgpt": {
+    "message": "ChatGPT エクスポーター"
+  },
+  "extDescChatgpt": {
+    "message": "ChatGPT の会話をローカルの PDF、Word、Markdown、HTML、JSON、ZIP に書き出し。非公開、完全、アカウントもサーバーも不要。"
+  },
+  "actionTitleChatgpt": {
+    "message": "ChatGPT エクスポーター — このチャットを書き出す"
+  },
+  "extNameClaude": {
+    "message": "SaveAIChat の Claude エクスポーター"
+  },
+  "extShortNameClaude": {
+    "message": "Claude エクスポーター"
+  },
+  "extDescClaude": {
+    "message": "Claude の会話とアーティファクトをローカルの PDF、Word、Markdown、HTML、JSON、ZIP に書き出し。非公開で完全。"
+  },
+  "actionTitleClaude": {
+    "message": "Claude エクスポーター — このチャットを書き出す"
+  },
+  "extNameGemini": {
+    "message": "SaveAIChat の Gemini エクスポーター"
+  },
+  "extShortNameGemini": {
+    "message": "Gemini エクスポーター"
+  },
+  "extDescGemini": {
+    "message": "Google Gemini の会話をローカルの PDF、Word、Markdown、HTML、JSON、ZIP に書き出し。非公開で完全。"
+  },
+  "actionTitleGemini": {
+    "message": "Gemini エクスポーター — このチャットを書き出す"
+  },
+  "cmdOpenExportPanel": {
+    "message": "エクスポートパネルを開く"
+  },
+  "brandSubtitle": {
+    "message": "AI チャットエクスポーター"
+  },
+  "rescanPage": {
+    "message": "このページを再スキャン"
+  },
+  "noSupportedChatDetected": {
+    "message": "対応する AI チャットが検出されません"
+  },
+  "detectingConversation": {
+    "message": "会話を検出中…"
+  },
+  "emptyOpenConversation": {
+    "message": "ChatGPT、Claude、Gemini で会話を開いてから、このパネルを開き直してください。"
+  },
+  "emptyReloadChatTab": {
+    "message": "拡張機能をインストールした直後は、エクスポーターを有効にするためチャットタブを一度再読み込みしてください。"
+  },
+  "conversationFallback": {
+    "message": "会話"
+  },
+  "messagesDetected": {
+    "message": "$1 件のメッセージを検出"
+  },
+  "readingConversation": {
+    "message": "会話を読み込み中…"
+  },
+  "assetSummaryImages": {
+    "message": "$1 個の画像を取得"
+  },
+  "assetSummaryFiles": {
+    "message": "$1 個のファイルを取得"
+  },
+  "assetSummaryImagesFiles": {
+    "message": "$1 個の画像 · $2 個のファイルを取得"
+  },
+  "assetSummaryMissing": {
+    "message": "$1 件をリンクとして保持"
+  },
+  "loading": {
+    "message": "読み込み中…"
+  },
+  "loadFullChat": {
+    "message": "チャット全体を読み込む"
+  },
+  "fullConversationLoaded": {
+    "message": "会話全体を読み込みました — $1 件のメッセージを検出。"
+  },
+  "couldNotConfirmCompleteness": {
+    "message": "完全性を確認できませんでした。"
+  },
+  "partialScanWarning": {
+    "message": "スキャン停止時もメッセージ数が変化していました。エクスポートが不完全な可能性があります。"
+  },
+  "extractionFailed": {
+    "message": "抽出に失敗しました。"
+  },
+  "scanFailed": {
+    "message": "スキャンに失敗しました。"
+  },
+  "exportFailed": {
+    "message": "エクスポートに失敗しました。"
+  },
+  "whatToExport": {
+    "message": "エクスポート対象"
+  },
+  "selectionEverything": {
+    "message": "すべて"
+  },
+  "selectionAiOnly": {
+    "message": "AI のみ"
+  },
+  "selectionYouOnly": {
+    "message": "自分のみ"
+  },
+  "selectionPick": {
+    "message": "選択…"
+  },
+  "selectedMessagesWillExport": {
+    "message": "$1 件のメッセージを書き出します"
+  },
+  "format": {
+    "message": "形式"
+  },
+  "optionsAppearance": {
+    "message": "オプションと外観"
+  },
+  "theme": {
+    "message": "テーマ"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "themeMinimal": {
+    "message": "ミニマル"
+  },
+  "themeBusiness": {
+    "message": "ビジネス"
+  },
+  "pageSize": {
+    "message": "ページサイズ"
+  },
+  "orientation": {
+    "message": "向き"
+  },
+  "portrait": {
+    "message": "縦"
+  },
+  "landscape": {
+    "message": "横"
+  },
+  "fontScale": {
+    "message": "フォント倍率"
+  },
+  "filename": {
+    "message": "ファイル名"
+  },
+  "assets": {
+    "message": "アセット"
+  },
+  "assetHandlingEmbed": {
+    "message": "埋め込み / フォルダーにまとめる"
+  },
+  "assetHandlingDownload": {
+    "message": "すべてフォルダーに保存してリンク"
+  },
+  "assetHandlingUrlOnly": {
+    "message": "リンク参照のみ"
+  },
+  "roles": {
+    "message": "役割"
+  },
+  "timestamps": {
+    "message": "タイムスタンプ"
+  },
+  "modelLabels": {
+    "message": "モデルラベル"
+  },
+  "images": {
+    "message": "画像"
+  },
+  "citations": {
+    "message": "引用"
+  },
+  "reasoning": {
+    "message": "推論"
+  },
+  "toolOutput": {
+    "message": "ツール出力"
+  },
+  "titlePage": {
+    "message": "タイトルページ"
+  },
+  "sourceUrl": {
+    "message": "ソース URL"
+  },
+  "tableOfContents": {
+    "message": "目次"
+  },
+  "pageBreakPerTurn": {
+    "message": "発言ごとに改ページ"
+  },
+  "redactLocally": {
+    "message": "ローカルで伏せる"
+  },
+  "emails": {
+    "message": "メール"
+  },
+  "phones": {
+    "message": "電話番号"
+  },
+  "secretsKeys": {
+    "message": "シークレット/キー"
+  },
+  "savePreset": {
+    "message": "プリセットを保存"
+  },
+  "presetNamePrompt": {
+    "message": "プリセット名は？"
+  },
+  "rendering": {
+    "message": "レンダリング中…"
+  },
+  "preview": {
+    "message": "プレビュー"
+  },
+  "exporting": {
+    "message": "エクスポート中…"
+  },
+  "exportFormat": {
+    "message": "$1 を書き出す"
+  },
+  "savedLocally": {
+    "message": "✓ ローカルに保存しました"
+  },
+  "receiptSummary": {
+    "message": "$1 · $2 件のメッセージ · $3 個の埋め込みアセット"
+  },
+  "receiptSummaryWarnings": {
+    "message": "$1 · $2 件のメッセージ · $3 個の埋め込みアセット · $4 件の警告"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "exportPreviewTitle": {
+    "message": "エクスポートプレビュー"
+  },
+  "aboutProduct": {
+    "message": "$1 について"
+  },
+  "aboutText": {
+    "message": "$1 は無料のオープンソースです。GitHub でコードの閲覧、問題報告、コントリビュートができます。"
+  },
+  "omlText": {
+    "message": "One Million Lines プロジェクトの一部です — 無料のオープンソースツールをぜひお試しください。"
+  },
+  "openSource": {
+    "message": "オープンソース"
+  },
+  "feedback": {
+    "message": "フィードバック"
+  },
+  "footerPrivacy": {
+    "message": "100% ローカル · アカウント不要 · サーバー不要"
+  },
+  "sendFeedback": {
+    "message": "フィードバックを送信"
+  },
+  "helpImprove": {
+    "message": "SaveAIChat の改善にご協力ください"
+  },
+  "thanksFeedbackSent": {
+    "message": "ありがとうございます — フィードバックを送信しました。"
+  },
+  "feedbackType": {
+    "message": "フィードバックの種類"
+  },
+  "bugReport": {
+    "message": "バグ報告"
+  },
+  "suggestion": {
+    "message": "提案"
+  },
+  "praise": {
+    "message": "称賛"
+  },
+  "other": {
+    "message": "その他"
+  },
+  "description": {
+    "message": "説明"
+  },
+  "describeFeedbackPlaceholder": {
+    "message": "フィードバックを入力…"
+  },
+  "leaveThisEmpty": {
+    "message": "ここは空のままにしてください"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "sending": {
+    "message": "送信中…"
+  },
+  "pleaseDescribeFeedback": {
+    "message": "フィードバック内容を入力してください。"
+  },
+  "couldNotSendFeedback": {
+    "message": "フィードバックを送信できませんでした。もう一度お試しください。"
+  },
+  "all": {
+    "message": "すべて"
+  },
+  "none": {
+    "message": "なし"
+  },
+  "invert": {
+    "message": "反転"
+  },
+  "formatPdfDescription": {
+    "message": "検索可能で印刷向きのドキュメント"
+  },
+  "formatPdfAssetNote": {
+    "message": "画像は埋め込まれます。他のファイル（.xlsx、.zip など）とコードはアセットフォルダーに保存され、.zip で提供されます。"
+  },
+  "formatDocxLabel": {
+    "message": "Word (DOCX)"
+  },
+  "formatDocxDescription": {
+    "message": "編集可能なドキュメント"
+  },
+  "formatDocxAssetNote": {
+    "message": "画像は埋め込まれます。他のファイルとコードはアセットフォルダーに保存され、.zip で提供されます。"
+  },
+  "formatMarkdownDescription": {
+    "message": "ポータブルで PKM 向き"
+  },
+  "formatMarkdownAssetNote": {
+    "message": "画像、ファイル、コードはアセットフォルダーに保存され、リンクされます（.zip で提供）。"
+  },
+  "formatHtmlDescription": {
+    "message": "自己完結型 Web ページ"
+  },
+  "formatHtmlAssetNote": {
+    "message": "画像はインラインで埋め込まれます。他のファイルとコードはアセットフォルダーに保存されます（.zip で提供）。"
+  },
+  "formatTxtLabel": {
+    "message": "プレーンテキスト"
+  },
+  "formatTxtDescription": {
+    "message": "汎用コピー"
+  },
+  "formatTxtAssetNote": {
+    "message": "プレーンテキストには画像やファイルを含められないため、末尾にリンクとして一覧表示します。含めるには PDF、HTML、Markdown、DOCX、ZIP を使用してください。"
+  },
+  "formatJsonDescription": {
+    "message": "構造化バックアップ"
+  },
+  "formatJsonAssetNote": {
+    "message": "取得した画像とファイルは JSON 内にデータとして埋め込まれます。"
+  },
+  "formatCsvDescription": {
+    "message": "メッセージごとに 1 行"
+  },
+  "formatCsvAssetNote": {
+    "message": "CSV には画像やファイルを含められず、リンク参照のみになります。含めるには PDF、HTML、Markdown、DOCX、ZIP を使用してください。"
+  },
+  "formatPngLabel": {
+    "message": "画像 (PNG)"
+  },
+  "formatPngDescription": {
+    "message": "すばやく画像共有"
+  },
+  "formatPngAssetNote": {
+    "message": "インライン画像は画像内に描画されます。別ファイルは含められません。"
+  },
+  "formatZipLabel": {
+    "message": "ZIP アーカイブ"
+  },
+  "formatZipDescription": {
+    "message": "すべて + アセット"
+  },
+  "formatZipAssetNote": {
+    "message": "Markdown、HTML、JSON に加え、すべての画像、ファイル、コードスニペットを含みます。"
+  },
+  "metaModel": {
+    "message": "モデル"
+  },
+  "metaSource": {
+    "message": "ソース"
+  },
+  "metaExported": {
+    "message": "エクスポート日時"
+  },
+  "metaCreated": {
+    "message": "作成日時"
+  },
+  "defaultDocumentTitle": {
+    "message": "AI 会話"
+  },
+  "blockImage": {
+    "message": "画像"
+  },
+  "blockFile": {
+    "message": "ファイル"
+  },
+  "blockArtifact": {
+    "message": "アーティファクト"
+  },
+  "blockTool": {
+    "message": "ツール"
+  },
+  "thinking": {
+    "message": "思考中"
+  },
+  "pdfContents": {
+    "message": "目次"
+  },
+  "exportedUsingOml": {
+    "message": "One Million Lines SaveAIChat でエクスポート"
+  },
+  "htmlFooter": {
+    "message": "$1 SaveAIChat でエクスポート"
+  },
+  "filesAndImagesTitle": {
+    "message": "ファイルと画像"
+  },
+  "plainTextCannotEmbed": {
+    "message": "プレーンテキストにはファイルを埋め込めません。含めるには ZIP、PDF、HTML、Markdown でエクスポートしてください。"
+  },
+  "capturedLocallyUseAnotherFormat": {
+    "message": "ローカルで取得済み — バイトを保存するには別の形式を使用してください"
+  },
+  "zipReadmeTitle": {
+    "message": "SaveAIChat エクスポートアーカイブ"
+  },
+  "bundleReadmeTitle": {
+    "message": "SaveAIChat エクスポート"
+  },
+  "mainDocument": {
+    "message": "メインドキュメント: $1"
+  },
+  "archiveKeepsTogetherLine1": {
+    "message": "このアーカイブは会話と AI が生成したすべてのものを"
+  },
+  "archiveKeepsTogetherLine2": {
+    "message": "まとめています。メインドキュメントを開いてください。リンクされたファイルはアセットフォルダーにあります。"
+  },
+  "generatedLocally": {
+    "message": "ブラウザー内でローカル生成されました。データはデバイス外へ送信されていません。"
+  },
+  "archiveTitle": {
+    "message": "タイトル: $1"
+  },
+  "archiveProvider": {
+    "message": "プロバイダー: $1"
+  },
+  "archiveSource": {
+    "message": "ソース:   $1"
+  },
+  "archiveExported": {
+    "message": "エクスポート: $1"
+  },
+  "archiveMessages": {
+    "message": "メッセージ: $1"
+  },
+  "archiveContents": {
+    "message": "内容:"
+  },
+  "archiveMd": {
+    "message": "conversation.md    読みやすい Markdown コピー"
+  },
+  "archiveHtml": {
+    "message": "conversation.html  自己完結型 HTML コピー"
+  },
+  "archiveJson": {
+    "message": "conversation.json  正規の構造化データ（スキーマ $1）"
+  },
+  "archiveImages": {
+    "message": "assets/images/     $1 個の埋め込み画像"
+  },
+  "archiveFiles": {
+    "message": "assets/files/      $1 個のダウンロード済みファイル（スプレッドシート、PDF など）"
+  },
+  "archiveCode": {
+    "message": "assets/code/       $1 個のコードスニペット（ソースファイル）"
+  },
+  "archiveManifest": {
+    "message": "manifest.json      SHA-256 チェックサム付きファイル一覧"
+  },
+  "bundleImages": {
+    "message": "assets/images/  $1 個の画像"
+  },
+  "bundleFiles": {
+    "message": "assets/files/   $1 個の添付ファイル"
+  },
+  "bundleCode": {
+    "message": "assets/code/    $1 個のコードスニペット"
+  },
+  "roleYou": {
+    "message": "あなた"
+  },
+  "roleSystem": {
+    "message": "システム"
+  },
+  "roleTool": {
+    "message": "ツール"
+  },
+  "roleMessage": {
+    "message": "メッセージ"
+  },
+  "providerGeneric": {
+    "message": "AI チャット"
+  },
+  "warningNoMessages": {
+    "message": "$1: メッセージが検出されませんでした。ページレイアウトが変更された可能性があります。"
+  },
+  "warningImageKeptLink": {
+    "message": "画像をローカルで取得できなかったため、リンクとして保持しました。"
+  },
+  "warningFileKeptLink": {
+    "message": "ファイル「$1」をローカルにダウンロードできなかったため、リンクとして保持しました。"
+  },
+  "contentExportTitle": {
+    "message": "このチャットを書き出す (SaveAIChat)"
+  },
+  "contentExportAria": {
+    "message": "SaveAIChat でこのチャットを書き出す"
+  },
+  "contentExportButton": {
+    "message": "エクスポート"
+  },
+  "unknownRequest": {
+    "message": "不明なリクエスト"
+  },
+  "noActiveTab": {
+    "message": "アクティブなタブがありません。"
+  },
+  "unexpectedResponse": {
+    "message": "予期しない応答です。"
+  },
+  "unsupportedOrReload": {
+    "message": "このページは対応する AI チャットではないか、インストール後に再読み込みが必要です。"
+  },
+  "couldNotScanConversation": {
+    "message": "会話をスキャンできませんでした。"
+  },
+  "contextMenuExportSelected": {
+    "message": "選択した AI メッセージを書き出す"
+  },
+  "pageSizeA4": {
+    "message": "A4"
+  },
+  "pageSizeLetter": {
+    "message": "Letter"
+  },
+  "pageSizeLegal": {
+    "message": "Legal"
+  },
+  "tableColumn": {
+    "message": "列 $1"
+  },
+  "csvIndex": {
+    "message": "インデックス"
+  },
+  "csvRole": {
+    "message": "役割"
+  },
+  "csvAuthor": {
+    "message": "作成者"
+  },
+  "csvModel": {
+    "message": "モデル"
+  },
+  "csvCreatedAt": {
+    "message": "作成日時"
+  },
+  "csvText": {
+    "message": "テキスト"
+  },
+  "csvBlocksJson": {
+    "message": "ブロック_json"
+  },
+  "redacted": {
+    "message": "[伏せ字]"
+  },
+  "defaultImageName": {
+    "message": "画像-$1"
+  },
+  "defaultFileName": {
+    "message": "ファイル-$1"
+  },
+  "unsupportedFormat": {
+    "message": "対応していない形式: $1"
+  },
+  "pngEncodingFailed": {
+    "message": "PNG エンコードに失敗しました"
+  },
+  "readFailed": {
+    "message": "読み取りに失敗しました"
+  },
+  "optionsTitle": {
+    "message": "SaveAIChat — 設定とヘルプ"
+  },
+  "optionsIntro": {
+    "message": "AI 会話を整ったローカルファイルに書き出します。非公開で完全、きれいな形式です。すべてブラウザー内で実行され、アカウント、サーバー、アップロードは不要です。"
+  },
+  "optionsHowToUse": {
+    "message": "使い方"
+  },
+  "optionsUseOpenConversation": {
+    "message": "対応する AI サイトで会話を開きます。"
+  },
+  "optionsUseClickExport": {
+    "message": "ページ隅のエクスポートボタン、ツールバーアイコンをクリックするか、Alt/Option + Shift + E を押します。"
+  },
+  "optionsUsePickExport": {
+    "message": "エクスポート対象と形式を選び、プレビューしてからローカルに書き出します。"
+  },
+  "optionsSupportedProviders": {
+    "message": "対応プロバイダー"
+  },
+  "optionsDegradedNote": {
+    "message": "* ベストエフォートのアダプターです。レイアウト対応が安定するまでパネルでは「低互換」と表示されます。"
+  },
+  "optionsFormatsHeading": {
+    "message": "形式"
+  },
+  "optionsFormatsText": {
+    "message": "PDF · DOCX · Markdown · HTML · TXT · JSON · CSV · PNG · ZIP — すべてローカルで生成されます。"
+  },
+  "optionsPrivacyHeading": {
+    "message": "プライバシー"
+  },
+  "optionsPrivacyLocal": {
+    "message": "会話の抽出とすべてのファイル生成はデバイス上で実行されます。"
+  },
+  "optionsPrivacyNoServer": {
+    "message": "チャット本文、プロンプト、応答、画像、URL、タイトルはどのサーバーにも送信されません。"
+  },
+  "optionsPrivacyStorage": {
+    "message": "設定とプリセットだけがブラウザーのローカルストレージに保存されます。"
+  },
+  "optionsPrivacyPermissions": {
+    "message": "権限は使用する AI サイトとローカルダウンロードに限定されます。"
+  },
+  "optionsOpenSourceHeading": {
+    "message": "オープンソース"
+  },
+  "optionsOpenSourceText": {
+    "message": "SaveAIChat はオープンソースで、onemillionlines.com の一部です。コントリビュートやアダプター修正を歓迎します。"
+  },
+  "compatSupported": {
+    "message": "対応"
+  },
+  "compatDegraded": {
+    "message": "低互換"
+  },
+  "compatUnavailable": {
+    "message": "利用不可"
+  }
+}

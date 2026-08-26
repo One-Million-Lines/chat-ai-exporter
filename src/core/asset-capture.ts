@@ -1,3 +1,5 @@
+import { t } from './i18n';
+
 /**
  * Local asset byte capture. Runs in the content script where the page's own
  * credentials are available, so provider-hosted files (sandbox spreadsheets,
@@ -51,7 +53,7 @@ export function blobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(reader.error ?? new Error('read failed'));
+    reader.onerror = () => reject(reader.error ?? new Error(t('readFailed')));
     reader.readAsDataURL(blob);
   });
 }

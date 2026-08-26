@@ -1,6 +1,7 @@
 import { strToU8, zipSync } from 'fflate';
 import type { ExportOptions } from '../core/options';
 import { baseNameFor } from '../core/filename';
+import { t } from '../core/i18n';
 import type { ConversationExport } from '../core/schema';
 import { exportHtml } from './html';
 import { exportJson } from './json';
@@ -71,25 +72,25 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
 
 function README(data: ConversationExport, images: number, filesN: number, code: number): string {
   return [
-    'SaveAIChat export archive',
+    t('zipReadmeTitle'),
     '=========================',
     '',
-    `Title:    ${data.source.title}`,
-    `Provider: ${data.source.provider}`,
-    `Source:   ${data.source.url}`,
-    `Exported: ${data.source.exportedAt}`,
-    `Messages: ${data.messages.length}`,
+    t('archiveTitle', data.source.title),
+    t('archiveProvider', data.source.provider),
+    t('archiveSource', data.source.url),
+    t('archiveExported', data.source.exportedAt),
+    t('archiveMessages', String(data.messages.length)),
     '',
-    'Contents:',
-    '  conversation.md    Readable Markdown copy',
-    '  conversation.html  Self-contained HTML copy',
-    '  conversation.json  Canonical structured data (schema ' + data.schemaVersion + ')',
-    `  assets/images/     ${images} embedded image(s)`,
-    `  assets/files/      ${filesN} downloaded file(s) (spreadsheets, PDFs, …)`,
-    `  assets/code/       ${code} code snippet(s) as source files`,
-    '  manifest.json      File list with SHA-256 checksums',
+    t('archiveContents'),
+    `  ${t('archiveMd')}`,
+    `  ${t('archiveHtml')}`,
+    `  ${t('archiveJson', data.schemaVersion)}`,
+    `  ${t('archiveImages', String(images))}`,
+    `  ${t('archiveFiles', String(filesN))}`,
+    `  ${t('archiveCode', String(code))}`,
+    `  ${t('archiveManifest')}`,
     '',
-    'Generated locally in your browser. No data left your device.',
+    t('generatedLocally'),
     '',
   ].join('\n');
 }
