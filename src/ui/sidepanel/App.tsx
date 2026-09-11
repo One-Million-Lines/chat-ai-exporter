@@ -20,6 +20,9 @@ import { loadOptions, loadPresets, savePresets, saveOptions, type Preset } from 
 import { download, sha256Hex } from '../download';
 import { ensureComplete, extract, getStatus } from '../tab-client';
 import { t } from '../../core/i18n';
+import { FEEDBACK_API_URL, REVIEW } from '../../config/review';
+import { recordReviewUsage, shouldPromptForReview } from '../../shared/review';
+import { ReviewPrompt } from './ReviewPrompt';
 
 interface Receipt {
   filename: string;
@@ -32,7 +35,6 @@ interface Receipt {
 
 type Busy = null | 'detecting' | 'scanning' | 'extracting' | 'previewing' | 'exporting';
 type FeedbackType = 'bug' | 'suggestion' | 'praise' | 'other';
-const FEEDBACK_API_URL = 'https://api.onemillionlines.com/api/extension-feedback';
 const FEEDBACK_VERSION = typeof __VERSION__ !== 'undefined' ? __VERSION__ : '0.4.0';
 
 export function App() {
@@ -48,6 +50,7 @@ export function App() {
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [presets, setPresets] = useState<Preset[]>([]);
+  const [reviewPromptOpen, setReviewPromptOpen] = useState(false);
 
   const productId = typeof __PRODUCT_ID__ !== 'undefined' ? __PRODUCT_ID__ : 'universal';
   const productShort = productShortName(productId);
@@ -80,6 +83,7 @@ export function App() {
       setOptions(opts);
       setPresets(ps);
       await refresh(opts);
+      setReviewPromptOpen(await shouldPromptForReview().catch(() => false));
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -216,6 +220,12 @@ export function App() {
         assets: prepared.assets.filter((a) => a.dataUrl).length,
         warnings: prepared.warnings.length,
       });
+      try {
+        await recordReviewUsage();
+        setReviewPromptOpen(await shouldPromptForReview());
+      } catch {
+        /* export already succeeded; review tracking is best-effort local state */
+      }
     } catch (e: any) {
       setError(e?.message ?? t('exportFailed'));
     } finally {
@@ -506,6 +516,14 @@ export function App() {
         <span class="muted tiny">{t('footerPrivacy')}</span>
         <FooterActions version={version} />
       </footer>
+
+      {reviewPromptOpen && (
+        <ReviewPrompt
+          productName={productShort}
+          version={version}
+          onClose={() => setReviewPromptOpen(false)}
+        />
+      )}
     </div>
   );
 }
@@ -557,7 +575,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          extension: 'saveaichat',
+          extension: REVIEW.extensionId,
           version: FEEDBACK_VERSION,
           type,
           description: text,

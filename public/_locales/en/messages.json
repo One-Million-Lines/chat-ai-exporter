@@ -435,6 +435,42 @@
     "message": "Could not send feedback. Please try again.",
     "description": "Feedback submit error."
   },
+  "reviewDialogLabel": {
+    "message": "Leave a review",
+    "description": "Review prompt dialog label."
+  },
+  "reviewPromptQuestion": {
+    "message": "Enjoying $1? Rate your experience",
+    "description": "Review prompt question."
+  },
+  "reviewPromptPrivacy": {
+    "message": "Your usage count stays local.",
+    "description": "Review prompt privacy note."
+  },
+  "reviewDismiss": {
+    "message": "Dismiss",
+    "description": "Review prompt dismiss button label."
+  },
+  "reviewStarsLabel": {
+    "message": "Rating",
+    "description": "Review stars group label."
+  },
+  "reviewStarLabel": {
+    "message": "$1 star rating",
+    "description": "Review star button accessibility label."
+  },
+  "reviewLowPrompt": {
+    "message": "Sorry to hear that — what could we improve?",
+    "description": "Review prompt low rating follow-up."
+  },
+  "reviewCommentPlaceholder": {
+    "message": "Tell us how we can improve…",
+    "description": "Review prompt comment placeholder."
+  },
+  "reviewThanks": {
+    "message": "Thanks for helping us improve! 🙌",
+    "description": "Review prompt thank-you message."
+  },
   "all": {
     "message": "All",
     "description": "Select all link."

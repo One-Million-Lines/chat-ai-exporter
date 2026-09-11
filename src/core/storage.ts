@@ -18,6 +18,20 @@ function area(): StorageArea | null {
   }
 }
 
+export async function storageGet<T>(key: string): Promise<T | undefined> {
+  const a = area();
+  if (!a) return undefined;
+  return new Promise((resolve) => {
+    a.get(key, (res) => resolve(res?.[key] as T | undefined));
+  });
+}
+
+export async function storageSet<T>(key: string, value: T): Promise<void> {
+  const a = area();
+  if (!a) return;
+  return new Promise((resolve) => a.set({ [key]: value }, () => resolve()));
+}
+
 export async function loadOptions(): Promise<ExportOptions> {
   const a = area();
   if (!a) return { ...DEFAULT_OPTIONS };
