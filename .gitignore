@@ -21,3 +21,6 @@ yarn-error.log*
 coverage/
 stats.html
 test-exports-output/
+
+# TypeScript build cache
+*.tsbuildinfo

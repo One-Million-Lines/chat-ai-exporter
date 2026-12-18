@@ -63,7 +63,7 @@ Open a supported AI chat, then click the floating **Export** button, the toolbar
 Requires Node ≥ 20.
 
 ```bash
-npm install
+npm ci --include=dev
 
 npm run build            # universal, Chrome  → dist/universal-chrome
 npm run build:all        # every product × {chrome, firefox}
