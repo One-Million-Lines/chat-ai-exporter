@@ -30,7 +30,7 @@ export interface ProductConfig {
 }
 
 /** Shared version across the whole release train. */
-export const RELEASE_VERSION = '1.0.2';
+export const RELEASE_VERSION = '1.0.4';
 
 const SHARED_FEATURES: FeatureFlag[] = [
   'current-chat',
